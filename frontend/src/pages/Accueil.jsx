@@ -1,109 +1,94 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
-  Search,
-  HandHeart,
-  GraduationCap,
-  ArrowRight,
-  ScanSearch,
-  MessagesSquare,
-  Handshake,
+  ArrowRight, ChevronDown, CircleHelp, GraduationCap, Handshake, LockKeyhole, MapPin, Search,
 } from 'lucide-react'
-import art from '../assets/campus.svg'
+import Declarations from '../components/Declarations'
 import { useAuth } from '../context/AuthContext'
 import { useData } from '../services/outils'
-import { Data } from '../components/Ui'
-import CarteAnnonce from '../components/CarteAnnonce'
+import { Data, Etat } from '../components/Ui'
+import Photo from '../components/Photo'
+import BarreRecherche from '../components/BarreRecherche'
+
 function Dernieres() {
   const source = useData('/annonces', true)
   return (
-    <Data source={source}>
-      {(liste) =>
-        liste.length > 0 && (
-          <section>
-            <div className="ligne">
-              <h2>Dernières annonces</h2>
-              <Link to="/annonces">
-                Tout voir <ArrowRight size={18} />
+    <section className="recentes" aria-labelledby="dernieres">
+      <div className="titre-recentes">
+        <h2 id="dernieres">Dernières annonces</h2>
+        <Link to="/annonces">Tout voir <ArrowRight aria-hidden="true" /></Link>
+      </div>
+      <Data source={source}>
+        {(liste) => liste.length ? (
+          <div className="apercus">
+            {liste.slice(0, 3).map((a) => (
+              <Link key={a.id} className="apercu" to={'/annonces/' + a.id} state={{ origine: '/' }}>
+                <span className="miniature" aria-hidden="true"><Photo a={a} compacte /></span>
+                <span className="resume-objet">
+                  <Etat code={a.type} />
+                  <strong>{a.nom}</strong>
+                  <span className="lieu"><MapPin aria-hidden="true" />{a.lieu}</span>
+                </span>
               </Link>
-            </div>
-            <div className="cartes">
-              {liste.slice(0, 3).map((a) => (
-                <CarteAnnonce key={a.id} a={a} />
-              ))}
-            </div>
-          </section>
-        )
-      }
-    </Data>
+            ))}
+          </div>
+        ) : <p>Aucune annonce pour le moment.</p>}
+      </Data>
+    </section>
   )
 }
+
+function Etapes() {
+  return (
+    <div className="etapes">
+      {[
+        [Search, 'Cherchez ou déclarez', 'Indiquez le nom de l’objet, le lieu ou un détail de sa description.'],
+        [LockKeyhole, 'Gardez un indice privé', 'Réservez un signe distinctif à la personne qui pourra reconnaître l’objet.'],
+        [Handshake, 'Organisez la remise', 'Choisissez un lieu fréquenté du campus et confirmez la remise après l’échange.'],
+      ].map(([Icon, titre, texte]) => (
+        <article key={titre}>
+          <Icon aria-hidden="true" />
+          <h3>{titre}</h3>
+          <p>{texte}</p>
+        </article>
+      ))}
+    </div>
+  )
+}
+
 export default function Accueil() {
   const { user } = useAuth()
+  const navigate = useNavigate()
+  function rechercher(e) {
+    e.preventDefault()
+    const q = new FormData(e.currentTarget).get('q').trim().replace(/\s+/g, ' ')
+    navigate(q ? '/annonces?' + new URLSearchParams({ q }) : '/annonces')
+  }
   return (
-    <div className="accueil">
-      <section className="hero">
-        <div>
-          <span className="school">
-            <GraduationCap size={18} /> ENSA d’Oujda
-          </span>
-          <h1>
-            Un objet perdu ?<br />
-            <em>Retrouvons-le.</em>
-          </h1>
-          <p>Signalez une perte, publiez une trouvaille ou parcourez les annonces de votre campus.</p>
-          <div className="actions">
-            <Link to="/declarer/perdu" className="btn primary">
-              <Search />
-              J’ai perdu
-            </Link>
-            <Link to="/declarer/trouve" className="btn blanc">
-              <HandHeart />
-              J’ai trouvé
-            </Link>
-          </div>
-          <Link className="vers" to="/annonces">
-            Rechercher un objet <ArrowRight size={18} />
-          </Link>
-        </div>
-        <img alt="" src={art} />
-      </section>
-      {user && <Dernieres />}
-      <section>
-        <div className="ligne">
-          <h2>Comment ça marche ?</h2>
-          <Link to="/campus">
-            Infos campus <ArrowRight size={17} />
-          </Link>
-        </div>
-        <div className="cartes etapes">
-          {[
-            [
-              ScanSearch,
-              'Cherchez ou déclarez',
-              'Filtrez les annonces par lieu et par date ou publiez la vôtre.',
-            ],
-            [
-              MessagesSquare,
-              'Donnez un indice',
-              'Vous reconnaissez votre objet ? Décrivez un signe distinctif en privé.',
-            ],
-            [
-              Handshake,
-              'Retrouvez votre objet',
-              'Fixez un rendez-vous sur le campus, puis confirmez la remise.',
-            ],
-          ].map(([Icon, t, p], i) => (
-            <article className="panel" key={t}>
-              <span className="num">0{i + 1}</span>
-              <div className="pict">
-                <Icon />
-              </div>
-              <h3>{t}</h3>
-              <p>{p}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+    <div className="cadre-site">
+      <div className="accueil">
+        <section className="intro">
+          <div className="ecole"><GraduationCap aria-hidden="true" />ENSA d’Oujda</div>
+          <h1>Que cherchez-vous ?</h1>
+          <form role="search" onSubmit={rechercher}>
+            <BarreRecherche />
+          </form>
+        </section>
+        <Declarations />
+        {user ? (
+          <>
+            <Dernieres />
+            <details className="aide-accueil">
+              <summary><CircleHelp aria-hidden="true" />Comment ça marche ?<ChevronDown aria-hidden="true" /></summary>
+              <Etapes />
+            </details>
+          </>
+        ) : (
+          <section className="aide-visiteur">
+            <h2>Comment ça marche ?</h2>
+            <Etapes />
+          </section>
+        )}
+      </div>
     </div>
   )
 }

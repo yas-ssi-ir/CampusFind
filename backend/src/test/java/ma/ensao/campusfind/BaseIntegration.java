@@ -60,7 +60,22 @@ abstract class BaseIntegration {
   @BeforeEach
   void isoler() throws Exception {
     assertEquals("campusfind_test", scalaire("SELECT DATABASE()"));
-    assertTrue(scalaire("SELECT VERSION()").startsWith("8.4."));
+    String version = scalaire("SELECT VERSION()");
+    assertTrue(
+        version.equals("8.0.46") || version.startsWith("8.4."),
+        "Tests réservés à MySQL 8.0.46 ou 8.4.x. Version détectée : " + version
+    );
+    assertEquals(1, nombre("SELECT @@SESSION.foreign_key_checks"), "Clés étrangères désactivées");
+    assertEquals(1, nombre("SELECT @@SESSION.unique_checks"), "Contrôles d’unicité désactivés");
+    assertEquals(
+        3,
+        nombre("""
+            SELECT COUNT(DISTINCT table_name) FROM information_schema.table_constraints
+            WHERE table_schema = DATABASE() AND table_name IN ('annonces','reclamations','restitutions')
+              AND constraint_type = 'CHECK' AND enforced = 'YES'
+            """),
+        "Contraintes CHECK manquantes ou désactivées"
+    );
     assertEquals(
       0,
       nombre("SELECT COUNT(*) FROM users WHERE email NOT IN ('a@it.invalid','b@it.invalid','c@it.invalid')"),

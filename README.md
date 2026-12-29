@@ -4,6 +4,8 @@ Application d’objets perdus et trouvés pour un projet étudiant à l’ENSA d
 
 **Pour la soutenance**, utilisez le profil `demo` sur un seul ordinateur avec trois profils de navigateur. Conservez les exemples `demo/gourde-bleue.jpg` et `demo/preuve-B.pdf`. La gourde sera publiée en direct.
 
+- [Contexte et prochaine étape](docs/CONTEXTE_PROJET.md)
+- [Audit initial sous Windows](docs/AUDIT_INITIAL.md)
 - [Démonstration en cinq rôles](docs/demonstration.md)
 - [Installation et diagnostic](#installation-sous-windows)
 - [Contrat HTTP et Postman](docs/api.md)
@@ -29,7 +31,7 @@ Le navigateur ouvre Vite sur [127.0.0.1:5173](http://127.0.0.1:5173). Axios envo
 
 ### 1. Préparer le poste
 
-Installez un [JDK 21](https://adoptium.net/temurin/releases/?version=21), [Node.js 24](https://nodejs.org/en/download), [Git pour Windows](https://git-scm.com/download/win) et [MySQL Community Server 8.4](https://dev.mysql.com/downloads/mysql/8.4.html) avec le client classique `mysql.exe`. Sélectionnez une installation locale, activez le service MySQL et conservez le mot de passe administrateur. Ajoutez les répertoires `bin` au PATH et rouvrez PowerShell. Réservez une connexion Internet au premier lancement de Maven et de npm. Les polices et images sont ensuite locales.
+Installez un [JDK 21](https://adoptium.net/temurin/releases/?version=21), [Node.js 24](https://nodejs.org/en/download), [Git pour Windows](https://git-scm.com/download/win) et MySQL Community Server 8.0.46 (version du poste de soutenance) avec le client classique `mysql.exe`. Sélectionnez une installation locale, activez le service MySQL et conservez le mot de passe administrateur. Ajoutez les répertoires `bin` au PATH et rouvrez PowerShell. Réservez une connexion Internet au premier lancement de Maven et de npm. Les polices et images sont ensuite locales.
 
 Vous pouvez ouvrir le dossier dans IntelliJ IDEA ou VS Code. Pour éviter les difficultés avec les espaces, utilisez un chemin simple comme `C:\Projets\campus-find`. Si votre archive est dans Téléchargements, depuis PowerShell utilisez un répertoire de destination neuf.
 
@@ -56,7 +58,7 @@ $port = 3306
 mysql --protocol=TCP -h 127.0.0.1 -P $port -u root -p -e "SELECT VERSION(), @@version_comment, @@port, @@default_storage_engine;"
 ```
 
-Si le résultat contient MariaDB, laissez cette instance et ses bases en place. Installez MySQL 8.4 dans un service et un répertoire de données distincts, par exemple sur 3307 si disponible. Fixez `$port = 3307` et répétez la vérification avec le client de MySQL 8.4. Le résultat doit identifier MySQL 8.4 et InnoDB. Utilisez le même port dans toutes les étapes qui suivent. Le serveur doit autoriser les connexions TLS locales.
+Si le résultat contient MariaDB, laissez cette instance et ses bases en place. Installez MySQL 8.0.46 dans un service et un répertoire de données distincts, par exemple sur 3307 si disponible. Fixez `$port = 3307` et répétez la vérification avec le client de MySQL 8.0.46. Le résultat doit identifier MySQL 8.0.46 et InnoDB. Utilisez le même port dans toutes les étapes qui suivent. Le serveur doit autoriser les connexions TLS locales.
 
 ### 2. Créer les trois bases et un compte restreint
 
@@ -142,7 +144,7 @@ Ces comptes sont créés au premier chargement avec BCrypt. Modifier la variable
 
 ## Lancer les tests
 
-Dans un **nouveau terminal**, depuis la racine, contrôlez la cible MySQL. Le jeu de test est réservé aux essais automatisés. Les fixtures y sont recréées entre méthodes. Un garde-fou refuse les autres catalogues, les installations hors série 8.4 pour les tests et les membres étrangers aux fixtures. Les essais fonctionnent sans utiliser les données de `demo`.
+Dans un **nouveau terminal**, depuis la racine, contrôlez la cible MySQL. Le jeu de test est réservé aux essais automatisés. Les fixtures y sont recréées entre méthodes. Un garde-fou refuse les autres catalogues, les versions autres que MySQL 8.0.46 et 8.4.x, les contrôles SQL désactivés et les membres étrangers aux fixtures. Les essais fonctionnent sans utiliser les données de `demo`.
 
 ```powershell
 Set-Location "$HOME\ProjetsCampus\campus-find"
@@ -164,7 +166,7 @@ Arrêtez Vite avant `npm.cmd ci` si son terminal est ouvert. Le contrôle `verif
 ## Règles appliquées dans cette version
 
 - Tous les membres ont les mêmes droits de base. L’auteur d’une annonce ne peut pas la réclamer. Une perte reste en recherche indépendamment des objets restitués.
-- Une trouvaille disponible peut recevoir une demande par personne, même après refus. Une acceptation réserve l’objet et refuse les autres demandes en attente. Seuls les deux participants ont accès au rendez-vous. L’auteur décide, planifie puis confirme effectivement la remise.
+- Chaque personne peut réclamer une trouvaille disponible une seule fois. Un refus ne permet pas de soumettre une deuxième demande. Une acceptation réserve l’objet et refuse les autres demandes en attente. Seuls les deux participants ont accès au rendez-vous. L’auteur décide, planifie puis confirme effectivement la remise.
 - L’heure de rendez-vous est celle du Maroc. La confirmation est possible dès que la remise est planifiée pour permettre une remise anticipée. Confirmez uniquement après l’échange physique. Les objets rendus restent consultables.
 - Les chiffres prennent en compte tout le campus. Le taux divise les trouvailles restituées par toutes les trouvailles, réservées et restituées comprises. Il vaut « Non applicable » sans trouvaille. Le tableau se recharge au retour sur la page, au retour du focus, toutes les 30 secondes et avec « Actualiser ».
 
@@ -189,4 +191,4 @@ mysql -h 127.0.0.1 -P 3306 -u campusfind -p campusfind_demo -e "SELECT VERSION()
 
 ## Partager à cinq
 
-Une personne publie les sources une seule fois dans un dépôt GitHub privé `campus-find` et invite les quatre autres. Chaque membre clone la même base de code, crée ses propres bases locales et travaille sur une branche de ticket. [Le guide GitHub](docs/suivi.md) donne les commandes et la procédure de revue. Les données MySQL, les secrets, les sessions et les fichiers importés restent locaux.
+Le [dépôt CampusFind](https://github.com/yas-ssi-ir/CampusFind) existe déjà sur GitHub. Le premier push a été confirmé. Chaque membre clone la même base de code, crée ses propres bases locales et travaille sur une branche de ticket. [Le guide GitHub](docs/suivi.md) donne les commandes et la procédure de revue. Les données MySQL, les secrets, les sessions et les fichiers importés restent locaux.

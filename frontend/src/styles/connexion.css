@@ -1,0 +1,232 @@
+.connexion {
+  display: grid;
+  grid-template-columns: 47% minmax(0, 1fr);
+  padding: 3.4cqw 3.4cqw 3.6cqw;
+}
+.affiche {
+  position: relative;
+  overflow: hidden;
+  min-height: 48cqw;
+  padding: 4.1cqw 2cqw 0 3.75cqw;
+  border-radius: 22px;
+  background: linear-gradient(162deg, #ededff 2%, #deddfd 50%, #dbdafc);
+}
+.affiche .ecole,
+.bienvenue .ecole {
+  font-size: clamp(11px, 1.35cqw, 14px);
+  gap: .59em;
+  letter-spacing: .108em;
+}
+.affiche p,
+.connexion h1,
+.bienvenue h1 {
+  font-size: clamp(31px, 4.38cqw, 46px);
+  font-weight: 800;
+  line-height: 1.21;
+  letter-spacing: -.039em;
+  word-spacing: normal;
+  -webkit-text-stroke: .012em;
+}
+.affiche p {
+  margin-top: 1.6cqw;
+  line-height: 1.17;
+  font-size: 4.26cqw;
+  color: var(--noir);
+  letter-spacing: -.035em;
+  word-spacing: .025em;
+}
+.affiche p span {
+  display: block;
+  color: var(--bleu);
+}
+.affiche img {
+  position: absolute;
+  width: 71%;
+  height: auto;
+  bottom: 4.8%;
+  left: 16%;
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 95%, transparent),
+    linear-gradient(transparent, black 2%, black 96%, transparent);
+  mask-composite: intersect;
+}
+.affiche .trace {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 57%;
+  color: var(--bleu);
+}
+.repere {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 49%;
+  left: 9%;
+  width: 5.1cqw;
+  aspect-ratio: 1;
+  color: #1616be;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #ffdaa8;
+  box-shadow: 0 5px 14px #3832741a;
+  transform: rotate(-10deg);
+}
+.repere svg {
+  width: 56%;
+  height: 56%;
+  stroke-width: 2.3;
+}
+.connexion form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3.4cqw 3.7cqw 3.4cqw 6.1cqw;
+  min-width: 0;
+  font-size: clamp(13px, 1.56cqw, 16px);
+}
+.connexion h1 + p {
+  margin-top: .66em;
+  line-height: 1.55;
+  color: #55566d;
+}
+.connexion label {
+  margin: 1.42em 0 .59em;
+  font-size: .96em;
+  letter-spacing: -.02em;
+}
+.connexion label:first-of-type {
+  margin-top: 2.15em;
+}
+.saisie {
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  min-height: max(46px, 5.38cqw);
+  padding-inline: 1em .32em;
+  border: 1px solid #cecedd;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px #33336506;
+}
+.saisie:focus-within {
+  border-color: var(--bleu);
+  box-shadow: 0 0 0 3px #2525ed18;
+}
+.saisie svg {
+  color: #515273;
+  width: 1.32em;
+  height: 1.32em;
+  stroke-width: 1.95;
+}
+.saisie input {
+  flex: 1;
+  font: inherit;
+  color: #292a3a;
+  letter-spacing: inherit;
+  padding: .3em 0;
+  min-height: 38px;
+  border: 0;
+}
+.saisie input::placeholder {
+  color: #656579;
+}
+.saisie button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+}
+.saisie button:hover {
+  background: #eeeeff;
+}
+.connexion .bouton-bleu {
+  gap: .65em;
+  margin: 1.74em 0 1.3em;
+  min-height: max(46px, 5.31cqw);
+  font-size: 1.07em;
+  padding: .67em;
+  border-radius: 12px;
+}
+.connexion small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .57em;
+  font-size: max(11.5px, .84em);
+  color: #55566d;
+}
+.connexion small svg {
+  color: var(--bleu-lien);
+  width: 1.3em;
+  height: 1.3em;
+}
+.connexion :is(.notice, .expiration) {
+  margin: 1.25em 0 0;
+  color: #872a21;
+  background: #fff1e9;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+@container (max-width: 780px) {
+  .connexion form {
+    padding: 3.3cqw 1.8cqw 3.3cqw 4.7cqw;
+  }
+}
+@container (max-width: 670px) {
+  .connexion {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 4.65cqw 4.65cqw 6cqw;
+  }
+  .affiche {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: min(33.5cqw, 178px);
+    padding: 0 4.35cqw;
+    border-radius: 16px;
+  }
+  .affiche img {
+    left: auto;
+    right: 1%;
+    width: min(39%, 205px);
+    bottom: 2%;
+  }
+  .affiche .trace,
+  .repere {
+    display: none;
+  }
+  .affiche p {
+    margin-top: 1.8cqw;
+    font-size: min(5.54cqw, 31px);
+  }
+  .affiche .ecole {
+    font-size: clamp(11px, 2.79cqw, 14px);
+  }
+  .connexion form {
+    padding: min(6.2cqw, 26px) 1.1cqw 2cqw;
+    font-size: clamp(14px, 4.03cqw, 16px);
+  }
+  .connexion h1 {
+    font-size: clamp(27px, 7.9cqw, 36px);
+  }
+  .connexion label:first-of-type {
+    margin-top: 1.64em;
+  }
+  .connexion label {
+    margin-top: 1.24em;
+  }
+  .saisie {
+    gap: .6em;
+    padding-inline: .79em .19em;
+    min-height: 49px;
+  }
+  .saisie input {
+    font-size: 16px;
+  }
+  .connexion .bouton-bleu {
+    margin: 1.52em 0 1.08em;
+    min-height: 49px;
+  }
+}

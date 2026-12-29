@@ -1,0 +1,142 @@
+\chapter{ORGANISATION ET PILOTAGE}
+\section{Scrum et répartition du travail}
+L’équipe a organisé le projet en deux sprints. Safa a assuré la responsabilité du produit sur les deux périodes. Salma puis Yassir ont facilité le travail du groupe en tant que Scrum Masters. Cette rotation a donné à deux membres l’occasion de coordonner une intégration et de suivre les difficultés signalées \cite{dossier,scrum}.
+
+\begin{grille}{Responsabilités prévues dans le dossier de gestion}{P{4.6cm}YY}
+\haut{Membre}&\haut{Sprint 1}&\haut{Sprint 2}\\\midrule
+LASRI Yassir & Catalogue, tests et intégration. & Scrum Master, statistiques et intégration finale.\\
+BERRADA GOUZI Lamyae & Déclaration de perte. & Recherche et organisation de la restitution.\\
+HILAL Safa & Product Owner, priorisation et vérification. & Product Owner, filtres et suivi Jira.\\
+BOUINCHA Salma & Scrum Master, identification et suivi Jira. & Réclamation, confirmation, suivi Jira et documentation.\\
+KADDAR Chifae & Déclaration de trouvaille, fiche et consignes. & Traitement des demandes reçues.\\
+\end{grille}
+
+Le tableau décrit les responsabilités retenues par le groupe. Le développement d’un écran mobilise souvent plusieurs personnes. Par exemple, la recherche dépend de la structure de l’annonce, de l’API et des filtres. Le tableau ne permet donc pas d’attribuer chaque modification de code à une personne.
+
+\suite{Découpage du projet en lots}
+Le découpage WBS relie les fonctionnalités aux travaux de pilotage. Il permet de repérer ce qui doit être livré ensemble. Une demande n’a de sens qu’en présence d’une annonce, et une remise suppose une décision antérieure.
+
+\schema{WBS de CampusFind, du produit aux six lots de travail.}{
+\begin{tikzpicture}[lot/.style={bloc,text width=4.35cm,minimum height=1.7cm}]
+\node[bloc,fill=encre,text=white,text width=4.3cm,font=\bfseries] (cf) at (0,0) {CampusFind};
+\node[lot] (a) at (-5.2,-2.35){\textbf{1. Identification}\\ US01\\ Session et accès};
+\node[lot] (b) at (0,-2.35){\textbf{2. Annonces}\\ US02 à US05\\ Déclarer et consulter};
+\node[lot] (c) at (5.2,-2.35){\textbf{3. Recherche}\\ US07 et US08\\ Saisir et filtrer};
+\node[lot] (d) at (-5.2,-5.45){\textbf{4. Restitution}\\ US09, US10, US06, US11\\ Décider et remettre};
+\node[lot] (e) at (0,-5.45){\textbf{5. Statistiques}\\ US12\\ Calculer et détailler};
+\node[lot] (f) at (5.2,-5.45){\textbf{6. Pilotage et qualité}\\ Planification, risques,\\ tests et documentation};
+\draw[encre] (cf.south)--(0,-.95);
+\foreach \n in {a,b,c}{\draw[lien] (0,-.95)-|(\n.north);}
+\draw[encre] (0,-.95)--(-2.6,-.95)--(-2.6,-3.9);
+\foreach \n in {d,e,f}{\draw[lien] (-2.6,-3.9)-|(\n.north);}
+\end{tikzpicture}}
+
+\subsection{Préparation et estimation}
+Le groupe a utilisé le Planning Poker pour comparer ses estimations. Les écarts invitent à expliciter ce que chaque personne inclut dans le travail. Pour la réclamation, prévoir uniquement l’envoi du formulaire aurait laissé de côté les contrôles sur la pièce jointe, le refus des doublons et l’affichage chez l’auteur.
+
+\subsection{Du backlog à l’incrément}
+La planification sélectionne les besoins en fonction du but du sprint. Un point quotidien sert à signaler les dépendances qui bloquent les travaux. La revue présente le comportement de l’application. La rétrospective porte sur les pratiques du groupe, par exemple la fréquence des intégrations ou le moment où un ticket passe en revue. Le Gantt et la matrice RACI complètent ici le suivi Scrum.
+
+\suite{Planning prévisionnel et jalons constatés}
+Le planning de référence répartit quinze jours ouvrés en trois périodes égales. Le graphique restitue les fenêtres connues au niveau des lots. Le tableau de planification d’origine ne comporte pas de ligne distincte pour US07. Nous avons conservé cette fonction dans le deuxième sprint, conformément au backlog et à la matrice RACI.
+
+\schema{Gantt prévisionnel agrégé sur quinze jours ouvrés.}{
+\begin{tikzpicture}[x=.7cm,y=.89cm,font=\small]
+\foreach \x in {1,...,15}{\node[font=\scriptsize] at (\x,0) {J\x};}
+\foreach \y/\nom in {1/Cadrage et backlog,2/Estimation et risques,3/Sprint 1,4/Sprint 2,5/Livraison prévue}{\node[anchor=east] at (.3,-\y){\nom};}
+\draw[step=1,gray!40,very thin] (.5,-5.5) rectangle (15.5,-.5);
+\foreach \y in {1,...,4}{\draw[black!20] (.5,-\y-.5)--(15.5,-\y-.5);}
+\foreach \x in {1,...,14}{\draw[black!15] (\x+.5,-5.5)--(\x+.5,-.5);}
+\foreach \a/\b/\y/\col in {1/5/1/encre!50,1/5/2/encre!50,6/10/3/encre,11/15/4/vert,15/15/5/violetUMP}{
+\fill[fill=\col,rounded corners=2pt] (\a-.42,-\y+.29) rectangle (\b+.42,-\y-.29);}
+\end{tikzpicture}}
+
+\begin{grille}{Planning et repères chronologiques de décembre 2026}{P{3.45cm}P{2.5cm}Y}
+\haut{Étape}&\haut{Prévision}&\haut{Éléments disponibles}\\\midrule
+Préparation & J1 à J5 & L’équipe indique avoir tenu une réunion initiale. Sa date précise reste inconnue.\\
+Sprint 1 & J6 à J10 & L’équipe situe les travaux les 23 et 24 décembre.\\
+Transition & J10 à J11 & La revue et la planification suivante se situeraient autour des 25 et 26 décembre.\\
+Sprint 2 & J11 à J15 & L’équipe signale une application fonctionnelle le 27 décembre.\\
+Vérifications & Fin du cycle & La revue des interfaces et le scénario complet sont consignés le 28 décembre.\\
+\end{grille}
+Les jours du Gantt sont relatifs. Les dates de travail proviennent du compte rendu de l’équipe, tandis que les essais du 28 figurent dans le journal technique. Ces sources ne permettent pas de mesurer un écart fiable par tâche. La livraison académique demeure distincte du dernier essai.
+
+\suite{Matrice RACI du premier sprint}
+La lettre R désigne la personne qui réalise l’activité et A la personne qui en répond. C indique une consultation et I une information. La notation R/A réunit exécution et responsabilité. Les deux matrices reprennent la répartition décrite dans le dossier de gestion \cite{dossier}.
+
+\input{chapitres/raci-1}
+
+\subsection{Coordination du premier incrément}
+Salma prépare la gestion de la session dont dépendent les écrans réservés aux membres. Chifae et Lamyae interviennent sur deux formulaires qui partagent presque tous leurs champs. Les développer avec des structures incompatibles aurait obligé Yassir à traiter deux formats de carte dans le catalogue.
+
+La distinction entre lieu de découverte et dernier lieu connu se trouve donc dans les libellés et dans le type de déclaration. Le catalogue peut afficher les deux types avec le même composant. Safa peut vérifier les différences de comportement à partir de deux annonces créées sur le même jeu de données.
+
+\terme{Critère de revue} Après connexion, une personne doit publier une trouvaille puis retrouver sa fiche. Une autre doit pouvoir la consulter sans obtenir les commandes réservées à son auteur.
+
+\suite{Matrice RACI du deuxième sprint}
+La responsabilité de la facilitation passe à Yassir. L’intégration porte désormais sur les relations entre plusieurs membres. Une décision prise sur l’écran d’un auteur se répercute sur le suivi du demandeur, le rendez-vous et les compteurs du campus.
+
+\input{chapitres/raci-2}
+
+\subsection{Dépendance entre demande et remise}
+L’équipe a signalé une difficulté pour associer une réclamation à l’annonce et à la personne concernée. Le mot « propriétaire » pouvait désigner l’auteur de la publication ou la personne qui revendiquait l’objet. Ces deux identités ont des droits différents.
+
+Dans le modèle livré, l’annonce désigne son auteur et la demande son demandeur. L’identifiant de la demande acceptée conduit à la restitution. Ce chemin permet à Chifae de présenter les demandes au bon auteur, à Lamyae de retrouver les deux participants et à Salma de réserver la confirmation à la personne qui remet l’objet.
+
+\suite{Gestion des risques}
+Le registre attribue à chaque risque une probabilité \(P\) et un impact \(I\), évalués de 1 à 3. La criticité vaut \(C=P\times I\). Un risque peu probable mais grave demande une protection différente d’un incident fréquent qui décale le projet.
+
+\begin{grille}{Matrice de criticité utilisée par l’équipe}{Yccc}
+\haut{Probabilité}&\haut{Impact faible (1)}&\haut{Moyen (2)}&\haut{Important (3)}\\\midrule
+Faible (1)&1&2&3\\
+Moyenne (2)&2&4&6\\
+Élevée (3)&3&6&9\\
+\end{grille}
+
+\input{chapitres/risques-1}
+
+\subsection{Priorité au risque de retard}
+Le retard concentre la note maximale. Une manière de le déceler tôt consiste à demander une démonstration avec deux comptes avant la revue. Une fiche visible uniquement par son auteur signale alors un défaut d’intégration, même si le formulaire de saisie paraît terminé.
+
+Pour R04 et R05, un exemple concret vaut mieux qu’un accord sur le seul nom d’un état. Une trouvaille reste disponible après un refus individuel. Elle devient réservée uniquement après l’acceptation d’une demande. L’équipe peut utiliser cette distinction comme critère de vérification partagé.
+
+\suite{Qualité, données et livraison}
+\input{chapitres/risques-2}
+
+\begin{grille}{Répartition des quatorze risques du registre}{P{2cm}P{2cm}Y}
+\haut{Score}&\haut{Nombre}&\haut{Suivi retenu}\\\midrule
+9&1&Examiner les retards et les dépendances à chaque point de suivi.\\
+6&10&Prévoir une action et une vérification régulière.\\
+3 ou 4&3&Surveiller la probabilité et réévaluer l’impact.\\
+\end{grille}
+
+\subsection{Du risque au test}
+Le registre laisse les quatorze risques ouverts. Onze d’entre eux atteignent au moins 6. Deux contrôles de recette correspondent directement aux risques les plus sensibles pour les membres.
+
+Pour R09, un troisième compte tente de télécharger le justificatif d’une demande à laquelle il ne participe pas. Pour R14, deux décisions simultanées visent la même trouvaille. Le résultat attendu est une seule acceptation et une seule remise. Un test réussi réduit l’incertitude sur le cas observé, sans justifier à lui seul la clôture administrative du risque.
+
+\suite{Suivi Jira et analyse de la progression}
+Le groupe a retenu quatre colonnes pour suivre le travail, de « À faire » à « Terminé », en passant par « En cours » et « En cours de revue ». L’ordre des deux dernières colonnes a perturbé la lecture des clôtures. Le rapport initial signale également des mouvements tardifs de tickets \cite{dossier,jira}.
+
+\begin{grille}{Périmètre de référence et anomalies du suivi Jira}{P{3.2cm}YY}
+\haut{Indicateur}&\haut{Sprint 1}&\haut{Sprint 2}\\\midrule
+Prévision & 5 besoins, 9 SP. & 7 besoins, 17 SP.\\
+Historique décrit & Graphique plat à zéro. La réouverture n’a pas abouti. & Transfert des cinq premiers besoins. Le tableau a présenté temporairement 12 besoins et 26 SP.\\
+Lecture possible & Le graphique n’établit pas la charge consommée. & Les ajouts et retraits tardifs faussent la comparaison au périmètre initial.\\
+\end{grille}
+
+\schema{Charge restante idéale sur cinq jours, sans données observées.}{
+\begin{tikzpicture}[x=1.08cm,y=.205cm,font=\footnotesize]
+\foreach \off/\sp/\nom/\col in {0/9/1/encre,7.1/17/2/vert}{
+\begin{scope}[shift={(\off,0)}]
+\node[font=\small\bfseries] at (2.5,21){Sprint \nom\ (\sp\ SP)};
+\foreach \y in {0,5,10,15}{\draw[black!20] (0,\y)--(5,\y);\node[left] at (0,\y){\y};}
+\draw[->] (0,0)--(0,18.6);\draw[->] (0,0)--(5.5,0);
+\draw[\col,thick] (0,\sp)--(5,0);
+\foreach \j in {0,...,5}{\fill[\col] (\j,{\sp*(1-\j/5)}) circle(2pt);\node[below] at (\j,-.45){J\j};}
+\end{scope}}
+\end{tikzpicture}}
+
+Pour un sprint estimé à \(S\) points, la droite indique \(S(1-j/5)\) points restants après \(j\) jours prévus. À J2, cela donne 5,4 points pour le premier sprint et 10,2 pour le second. Ces valeurs servent uniquement de repères théoriques.
+
+Le 27 décembre, l’équipe indiquait que les douze tickets apparaissaient terminés. Sans transitions quotidiennes fiables, nous ne pouvons calculer ni la charge réellement restante chaque jour ni une vélocité historique. La revue fonctionnelle du produit fournit une autre preuve, examinée au chapitre 5.

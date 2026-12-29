@@ -1,0 +1,122 @@
+\chapter{ANALYSE DES BESOINS ET CONCEPTION}
+\section{Product Backlog du premier sprint}
+Un membre doit retrouver l’annonce publiée par un autre. Le tableau associe à chaque besoin un critère observable et une estimation relative, selon le dossier de gestion \cite{dossier}.
+
+\begin{grille}[\footnotesize]{Sprint 1. Accès et gestion des annonces}{P{2.25cm}Y Y P{1.8cm}r}
+\haut{Ticket}&\haut{Besoin}&\haut{Critère de recette}&\haut{Référent}&\haut{SP}\\\midrule
+US01\newline SCRUM-10 & Accéder à mon compte. & Les identifiants valides ouvrent la page visée. Un échec laisse le visiteur hors de la zone privée. & Salma&2\\
+US02\newline SCRUM-11 & Signaler un objet trouvé. & L’objet apparaît comme disponible, avec sa photo si elle a été fournie. & Chifae&2\\
+US03\newline SCRUM-12 & Décrire ma perte. & Le dernier lieu connu est enregistré et le statut indique la recherche. & Lamyae&3\\
+US04\newline SCRUM-13 & Parcourir les annonces. & Le catalogue affiche les fiches. Mon espace isole mes publications. & Yassir&1\\
+US05\newline SCRUM-14 & Examiner une fiche et les consignes. & La date, le lieu et les conseils correspondent à l’objet sélectionné. & Chifae&1\\\midrule
+\multicolumn{4}{l}{\textbf{Total du premier sprint}}&\textbf{9}\\
+\end{grille}
+
+
+
+\suite{Product Backlog du deuxième sprint}
+Le second incrément doit conduire à une remise vérifiable. L’ordre de lecture du tableau suit le parcours d’un membre. US06 intervient après la décision concernant la demande, malgré son numéro plus faible.
+
+\begin{grille}{Sprint 2. De la recherche au suivi de la remise}{P{2.25cm}Y Y P{1.8cm}r}
+\haut{Ticket}&\haut{Besoin}&\haut{Critère de recette}&\haut{Référent}&\haut{SP}\\\midrule
+US07\newline SCRUM-16 & Retrouver un objet par un mot-clé. & Un mot du nom ou du lieu permet de retrouver la fiche. & Lamyae&3\\
+US08\newline SCRUM-17 & Réduire les résultats. & Chaque résultat respecte tous les critères actifs. & Safa&2\\
+US09\newline SCRUM-18 & Réclamer une trouvaille. & Le signe distinctif est requis et la pièce facultative reste privée. & Salma&3\\
+US10\newline SCRUM-19 & Examiner les demandes reçues. & L’auteur décide et une seule demande peut être acceptée. & Chifae&1\\
+US06\newline SCRUM-15 & Organiser l’échange. & Les deux participants retrouvent le lieu et l’heure prévus. & Lamyae&3\\
+US11\newline SCRUM-20 & Confirmer la remise. & Une confirmation unique inscrit l’objet dans l’historique. & Salma&*\\
+US12\newline SCRUM-21 & Consulter les statistiques. & Les compteurs et le taux correspondent aux annonces du jeu d’essai. & Yassir&*\\\midrule
+\multicolumn{4}{l}{\textbf{Total du deuxième sprint}}&\textbf{17}\\
+\end{grille}
+{\small * Les cinq premières lignes représentent 12 SP. Les deux dernières totalisent 5 SP. Le dossier ne donne pas leur répartition individuelle.}
+
+\subsection{Critères de priorité}
+Un rendez-vous sans demande acceptée serait ambigu. Une statistique sans règle de clôture serait difficile à interpréter. Nous avons donc donné la priorité à la relation entre une annonce et ses demandes, puis à la cohérence des états avant d’examiner les indicateurs. Les deux incréments couvrent au total douze besoins estimés à 26 SP.
+
+\suite{Cas d’utilisation et confidentialité}
+La figure distingue les actions ouvertes à un visiteur des opérations liées à un compte. Les rôles de demandeur et d’auteur s’appliquent à une annonce donnée. Ils peuvent être tenus par la même personne sur deux annonces différentes.
+
+\schema{Cas d’utilisation principaux de CampusFind.}{
+\begin{tikzpicture}[x=1cm,y=1cm,cas/.style={ellipse,draw=encre,fill=brume,align=center,font=\small,minimum width=5.75cm,minimum height=.85cm}]
+\draw[rounded corners,draw=encre] (3.55,-.75) rectangle (11.9,8.95);
+\node[font=\bfseries] at (7.725,8.55) {CampusFind};
+\foreach \i/\y/\nom in {a/7.6/Consulter les consignes,b/6.4/Se connecter,c/5.2/Publier et rechercher,d/4/Consulter les statistiques,e/2.8/Réclamer un objet,f/1.6/Décider et planifier,g/.4/Confirmer la remise}{
+\node[cas] (\i) at (7.725,\y) {\nom};}
+\foreach \x/\y/\nom/\id in {1.6/7.1/Visiteur/v,1.6/4.65/Membre/m,1.6/2.2/Demandeur/r,13.85/1.2/Auteur/u}{
+\draw[thick] (\x,\y+.46) circle(.17) (\x,\y+.29)--(\x,\y-.2) (\x-.32,\y+.11)--(\x+.32,\y+.11) (\x-.27,\y-.53)--(\x,\y-.2)--(\x+.27,\y-.53);
+\node[font=\small] at (\x,\y-.85) {\nom};
+\coordinate (\id) at (\x,\y);}
+\foreach \i/\j in {v/a,v/b,m/c,m/d,r/e}{\draw[encre] ([xshift=4mm]\i)--(\j.west);}
+\foreach \i in {f,g}{\draw[encre] ([xshift=-4mm]u)--(\i.east);}
+\end{tikzpicture}}
+\subsection{Trois niveaux de visibilité}
+Les visiteurs lisent les consignes. Les membres consultent les annonces, leurs photos et les statistiques. Une troisième limite protège les demandes. Une personne ayant réclamé la même gourde ne peut consulter ni l’indice ni le fichier transmis par l’autre demandeur.
+
+Cette distinction influence aussi la rédaction des annonces. « Gourde bleue trouvée à la bibliothèque » permet une première identification. Un détail qui n’apparaît pas sur la photo permet ensuite au déclarant d’évaluer la demande. Une description trop précise rendrait cette vérification moins utile.
+
+\suite{Règles de gestion et cycle de vie}
+Chaque objet trouvé suit un cycle court. Le dépôt d’une demande ne suffit pas à réserver l’objet. Tant que l’auteur n’a accepté personne, plusieurs membres distincts peuvent se manifester.
+
+\schema{États de la trouvaille, de la demande et de la remise.}{
+\begin{tikzpicture}[x=1cm,y=1cm,etat/.style={bloc,text width=3.55cm,minimum height=.92cm}]
+\foreach \y/\titre in {6/Annonce de trouvaille,3.4/Réclamation,0.8/Restitution}{\node[anchor=west,font=\small\bfseries] at (-.05,\y+.83){\titre};}
+\foreach \i/\x/\y/\t in {a/2.1/6/Disponible,b/7.65/6/Réservée,c/13.2/6/Restituée,d/2.1/3.4/En attente,e/7.65/3.4/Acceptée,f/13.2/3.4/Refusée,g/2.1/.8/À planifier,h/7.65/.8/Planifiée,i/13.2/.8/Terminée}
+\node[etat] (\i) at (\x,\y){\t};
+\draw[lien] (a)--(b);\draw[lien] (b)--(c);
+\draw[lien] (d)--(e);
+\draw[lien] (d.south)--++(0,-.37)-|(f.south);
+\draw[lien] (g)--(h);\draw[lien] (h)--(i);
+\end{tikzpicture}}
+\begin{grille}{Règles et contrôles associés aux besoins}{P{1.5cm}Y P{3.3cm}}
+\haut{Règle}&\haut{Condition vérifiée}&\haut{Besoins}\\\midrule
+RG01 & L’identité de l’auteur vient de sa session. Le type détermine le statut initial. & US02, US03\\
+RG02 & La fiche reprend le contenu de l’annonce enregistrée. & US04, US05\\
+RG03 & Les filtres se cumulent avec le mot-clé. & US07, US08\\
+RG04 & Une seule demande est autorisée par couple annonce et demandeur. & US09\\
+RG05 & Seul l’auteur décide. Un refus individuel ne réserve rien. & US10\\
+RG06 & Une demande acceptée donne lieu à une seule remise. & US06\\
+RG07 & L’auteur confirme une remise planifiée une seule fois. & US11\\
+RG08 & Le taux tient compte de toutes les trouvailles, y compris celles déjà restituées. & US12\\
+\end{grille}
+Une déclaration de perte reste en recherche. Les trois états de la première ligne ne s’appliquent qu’aux trouvailles.
+
+\suite{Modèle de données}
+Une annonce peut recevoir plusieurs réclamations. Chacune porte son propre demandeur et sa propre décision. La restitution dépend de la demande acceptée, ce qui permet de déterminer le bénéficiaire sans stocker son identité une seconde fois.
+
+\schema{Modèle de classes métier et multiplicités des associations.}{
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[entite] (u) at (2,7.5){\textbf{Membre}\\Identifiant, nom\\Adresse électronique};
+\node[entite] (a) at (7.7,7.5){\textbf{Annonce}\\Nom, type, statut\\Description, date\\Chemin de la photo};
+\node[entite] (c) at (13.4,7.5){\textbf{Catégorie}\\Identifiant, nom};
+\node[entite] (r) at (2,3.8){\textbf{Réclamation}\\Message, indice\\Chemin de la preuve\\Statut, décision};
+\node[entite] (t) at (7.7,3.8){\textbf{Restitution}\\Statut, date prévue\\Date effective};
+\node[entite] (l) at (13.4,3.8){\textbf{Lieu}\\Identifiant, nom};
+\node[entite,text width=10cm] at (7.7,1){\textbf{Information du campus} \enspace Titre, consignes, service, contact officiel, source et date de vérification.};
+\foreach \i/\j/\x/\y in {u/a/1/0..*,a/c/0..*/1,r/t/1/0..1,t/l/0..*/0..1}{
+\draw[encre] (\i.east)--node[above,pos=.18,font=\scriptsize]{\x}node[above,pos=.78,font=\scriptsize]{\y}(\j.west);}
+\draw[encre] (u.south)--node[leg]{1\\dépose\\0..*}(r.north);
+\draw[encre] (a.south)--node[leg,sloped]{1\quad reçoit\quad 0..*}(r.north east);
+\draw[encre] (a.south east)--node[leg,sloped]{0..*\quad se situe à\quad 1}(l.north west);
+\end{tikzpicture}}
+\subsection{Du modèle aux tables MySQL}
+La première migration crée les membres, les catégories, les lieux et les consignes. Les trois suivantes créent successivement les annonces, les réclamations et les restitutions. La table des consignes est autonome. Le lieu de découverte et le lieu de rendez-vous utilisent le même référentiel, mais ils peuvent être différents.
+
+Le modèle autorise une restitution sans lieu avant sa planification. Une fois le rendez-vous fixé, le lieu et la date prévue sont requis. La date effective n’est renseignée qu’à la confirmation. Ces contraintes rendent visible la différence entre une intention et un événement constaté.
+
+\suite{Séquence d’acceptation d’une demande}
+Deux fenêtres peuvent afficher les mêmes demandes tant que personne n’a actualisé la page. Si l’auteur accepte deux demandes presque simultanément, la base doit néanmoins aboutir à une seule réservation. La séquence suivante décrit le cas où la première décision est encore valide.
+
+\schema{Acceptation d’une demande et contrôle de concurrence.}{
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\nom in {1.5/Auteur,5.4/Interface React,10/Service Java,14.1/MySQL}{
+\node[bloc,minimum width=2.7cm] at (\x,9.2) {\nom};
+\draw[densely dashed,black!45] (\x,8.8)--(\x,0);}
+\foreach \a/\b/\y/\m in {1.5/5.4/8.15/Accepter,5.4/10/7.2/Envoyer la décision,10/14.1/6.25/Verrouiller l’annonce,14.1/10/5.3/Relire les états,10/14.1/3.45/Réserver et décider,10/14.1/2.55/Créer la remise,14.1/10/1.65/Valider,10/5.4/.75/Retourner la décision,5.4/1.5/.10/Actualiser le suivi}{
+\draw[lien] (\a,\y)--node[above,font=\footnotesize]{\m}(\b,\y);}
+\node[bloc,fill=white] at (10,4.42){Vérifier l’auteur et la disponibilité};
+\end{tikzpicture}}
+
+\subsection{Traitement de la seconde décision}
+Le service obtient un verrou d’écriture sur l’annonce avant de modifier les demandes. La transaction suivante attend ce verrou, puis relit les états. Si l’objet vient d’être réservé, le serveur renvoie un conflit HTTP 409. L’interface doit récupérer la situation à jour.
+
+La base fournit une seconde protection. La colonne calculée \tech{annonce\_acceptee} prend l’identifiant de l’annonce pour une acceptation et reste nulle autrement. Son index unique interdit deux acceptations pour la même annonce. L’unicité de la référence à la demande évite en outre deux remises pour le même bénéficiaire.

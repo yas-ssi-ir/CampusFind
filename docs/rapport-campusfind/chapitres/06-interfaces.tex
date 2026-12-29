@@ -1,0 +1,143 @@
+\suite{Informations pratiques du campus}
+Les consignes sont disponibles avant la connexion. Elles répondent aux questions qui se posent au moment où une personne constate une perte ou ramasse un objet. Les deux raccourcis en haut de page conduisent aux formulaires correspondants.
+
+\ecran{campus1280}{Page publique des consignes et questions fréquentes.}
+
+\subsection{Publication des coordonnées}
+Une information sur le campus peut comporter un service, un contact, une source et une date de vérification. Pour éviter d’orienter un étudiant vers un interlocuteur incertain, l’interface exige la source et la date avant de présenter les coordonnées. Les lieux de la démonstration sont fictifs.
+
+\terme{Navigation} La touche Entrée permet d’ouvrir une question. L’ouverture d’une autre réponse referme la précédente. Le lien vers les trouvailles transmet au catalogue un premier critère et déclenche l’identification si nécessaire.
+
+\suite{Déclaration d’une perte}
+Le dernier lieu connu est souvent la seule information géographique dont dispose la personne qui a perdu son objet. Le formulaire l’associe à une date et à une catégorie. La description permet de préciser les caractéristiques qui serviront à la recherche.
+
+\ecran{perte1280}{Déclaration de perte avec photographie facultative.}
+
+\subsection{Saisie et validation}
+Dans le scénario de recette, le membre essaie d’abord de publier sans renseigner les champs requis. L’interface indique les erreurs et place le clavier sur le premier champ à corriger. Une date future est refusée. La correction d’un champ ne masque pas les erreurs qui restent à traiter.
+
+\terme{Résultat attendu} La publication d’une écharpe sans photo produit une annonce en recherche. Une icône occupe l’emplacement de l’image. Cette publication augmente le nombre de pertes et laisse le dénominateur du taux de restitution inchangé.
+
+\terme{Limite} L’application ne déduit pas qu’une perte et une trouvaille portant le même nom concernent le même objet. Le membre consulte les résultats et décide de faire une demande.
+
+\suite{Déclaration d’une trouvaille}
+Amal, membre fictif A, signale une gourde bleue trouvée à la bibliothèque. Elle choisit la catégorie, le lieu de découverte et la date de l’événement, puis joint une photo. Une description courte rend l’objet reconnaissable tout en laissant un détail à vérifier.
+
+\ecran{trouvaille1280}{Formulaire de trouvaille avant la publication de la gourde.}
+
+\subsection{Enregistrement côté serveur}
+Le nom comporte au maximum 100 caractères et la description 1\,500. Le serveur vérifie la catégorie et le lieu, déduit l’auteur de la session et donne à la trouvaille le statut disponible. La date d’événement ne détermine pas l’ordre de publication du catalogue.
+
+\terme{Effet sur les chiffres} Avant cette action, trois trouvailles figurent dans le jeu de démonstration, dont une déjà restituée. La gourde porte le nombre de trouvailles à quatre. Le taux passe alors d’environ 33,3\,\% à 25\,\%, sans qu’aucune remise antérieure ait été annulée.
+
+\suite{Catalogue et lecture des statuts}
+Les cartes présentent une photographie ou une icône, le nom de l’objet, son emplacement et son état. Les onglets permettent de limiter rapidement l’affichage aux pertes ou aux trouvailles. La liste est triée de la publication la plus récente à la plus ancienne.
+
+\ecran{annonces1280}{Catalogue de six annonces après la publication de la gourde.}
+
+\subsection{Lecture du jeu d’essai}
+La carte étudiante et le chargeur sont en recherche. La gourde, les clés et la calculatrice sont disponibles. Les écouteurs ont déjà été rendus. L’historique reste donc visible dans le catalogue et le statut permet de comprendre pourquoi certaines fiches ne proposent plus de réclamation.
+
+Le type répond à la question « que s’est-il passé ? ». Le statut répond à la question « que reste-t-il possible de faire ? ». Leur séparation permet par exemple de consulter toutes les trouvailles ou seulement celles qui attendent encore un propriétaire.
+
+\suite{Recherche par mot-clé}
+La recherche compare le terme saisi au nom de l’objet, à sa description, à la catégorie et au lieu. Elle permet de partir d’un indice partiel. Un membre peut ainsi rechercher la bibliothèque sans savoir comment le déclarant a nommé l’objet.
+
+\ecran{suggestions1280}{Suggestion obtenue pendant la recherche d’une calculatrice.}
+
+\subsection{Éviter les réponses décalées}
+Le composant attend environ 250 millisecondes après la dernière modification avant de lancer la nouvelle recherche. Il présente jusqu’à trois suggestions. Si une réponse plus ancienne arrive après la dernière, elle ne doit pas remplacer les résultats correspondant à la saisie courante.
+
+\terme{Au clavier} La touche Entrée applique la recherche et place le focus sur le bilan. La fermeture des suggestions revient au champ. En l’absence de correspondance, le membre peut modifier son mot-clé ou retirer un critère.
+
+\terme{Dans la base} Les comparaisons textuelles sont reliées par un OU logique. La recherche d’une sous-chaîne peut nécessiter le parcours de nombreuses lignes. Il faudra mesurer ce coût sur un volume d’annonces plus important.
+
+\suite{Filtres et conservation des critères}
+Bilal, membre fictif B, saisit « gourde » puis choisit les trouvailles. Il peut préciser une catégorie, un lieu, une date et un statut. Chacune de ces conditions s’ajoute à la recherche textuelle.
+
+\ecran{filtres1280}{Panneau des filtres et nombre de résultats correspondant à la saisie.}
+
+\subsection{Cas d’une recherche trop restrictive}
+Si Bilal sélectionne une mauvaise date, aucune fiche ne correspond à sa recherche. Il peut retirer ce seul critère sans ressaisir le mot-clé. La remise à zéro efface au contraire tous les critères. Le filtre de date concerne la perte ou la découverte, quelle que soit la date de publication.
+
+Les critères appliqués sont conservés dans l’adresse du catalogue. L’ouverture de la fiche puis le retour à la liste permettent de poursuivre la comparaison. Échap annule les modifications du panneau et redonne le focus au bouton des filtres.
+
+\suite{Détail de l’annonce}
+La fiche réunit la photo, les repères de découverte, la catégorie, la description et la disponibilité de l’objet. Bilal peut vérifier qu’il s’agit d’un modèle qu’il reconnaît avant de communiquer des informations privées.
+
+\ecran{fiche1280}{Gourde disponible vue par un membre autorisé à la réclamer.}
+
+\subsection{Commande conditionnelle}
+L’API indique si le membre est l’auteur et s’il peut déposer une demande. L’interface affiche alors l’action appropriée. Une perte, un objet réservé, une restitution achevée ou une demande antérieure du même membre excluent une nouvelle réclamation.
+
+Le serveur vérifie à nouveau ces conditions lors de l’envoi. Cette vérification couvre notamment le cas d’une fiche restée ouverte pendant que l’auteur acceptait la demande d’un autre membre. Les données affichées quelques minutes plus tôt ne suffisent pas à garantir la disponibilité actuelle.
+
+\suite{Réclamation et signe distinctif}
+Bilal ouvre la réclamation depuis la fiche de la gourde. La miniature et le nom de l’objet en tête de formulaire lui permettent de vérifier la destination de sa demande. Le parcours n’exige pas de recopier un numéro d’annonce.
+
+\ecran{reclamation1280}{Envoi d’un message et d’un indice privé avec pièce facultative.}
+
+\subsection{Informations transmises}
+Le message présente la demande en 800 caractères au maximum. Le signe distinctif, limité à 1\,000 caractères, décrit un élément vérifiable qui n’est pas évident sur la photo. Le justificatif est facultatif. Le rapport ne reproduit aucun document joint.
+
+\terme{Après l’envoi} La nouvelle demande apparaît en attente. Le membre peut suivre son état dans son espace. S’il réessaie de réclamer la même annonce, le serveur refuse le doublon. Un autre membre, ici Chaïma, peut déposer sa propre demande tant que la trouvaille est disponible.
+
+\suite{Espace personnel et actions en attente}
+L’espace personnel réunit les publications du membre, les demandes envoyées, celles qu’il a reçues, les rendez-vous et l’historique. Sur le compte d’Amal, un raccourci signale deux demandes à examiner pour la même trouvaille.
+
+\ecran{espace1280}{Publications d’Amal et raccourci vers les demandes en attente.}
+
+\subsection{Deux compteurs différents}
+Une seule annonce peut appeler plusieurs décisions. Le compteur de la gourde correspond aux demandes liées à cet objet. Le raccourci en haut de l’espace oriente la personne vers les actions qui lui incombent. Le tableau statistique, lui, couvre le campus entier.
+
+\terme{Suivi individuel} Une demande envoyée apparaît chez son demandeur. L’auteur de l’annonce la voit dans les demandes reçues, avec les commandes de décision. Lorsqu’un même membre est auteur sur une fiche et demandeur sur une autre, les rubriques lui permettent de distinguer ces responsabilités.
+
+\suite{Examen de deux demandes concurrentes}
+La vue suivante reproduit un exemple entièrement fictif. L’auteur compare les signes fournis pour la même gourde. Les deux demandeurs, eux, ne voient que leur propre demande.
+
+\par\begingroup\centering
+\setlength{\fboxsep}{0pt}\fcolorbox{black!22}{white}{\includegraphics[height=.575\textheight]{demandes1280.png}}\par
+\captionof{figure}{Demandes fictives en attente sur le compte de l’auteur.}\par\endgroup
+
+\terme{Accepter} Le choix de Bilal réserve la gourde, refuse automatiquement l’autre demande encore en attente et crée une seule restitution à planifier. La réservation ne modifie pas le nombre d’objets rendus.
+
+\terme{Refuser} Un second cas, sur la calculatrice, vérifie le refus manuel. L’autre demande reste en attente et la calculatrice reste disponible. Annuler la décision avant confirmation ne doit provoquer aucun changement.
+
+\suite{Planification et confirmation de la remise}
+Une fois le bénéficiaire choisi, l’auteur fixe un lieu et une date future. Les deux participants peuvent consulter les informations du rendez-vous. Le lieu de remise peut être différent du lieu de découverte.
+
+\ecran{rdv1280}{Rendez-vous à planifier pour la gourde et remise antérieure terminée.}
+
+\subsection{De l’heure prévue à l’heure effective}
+L’interface interprète la saisie dans le fuseau de Casablanca. Le serveur reçoit un instant avec décalage horaire, le normalise en UTC et renvoie une heure adaptée à l’affichage local. Cette distinction évite de confondre l’heure de l’ordinateur et celle du rendez-vous au Maroc.
+
+La confirmation devient possible après la planification, y compris pour une remise anticipée. L’auteur ne doit l’utiliser qu’après l’échange physique. Le bouton Annuler reçoit le focus à l’ouverture de la question. Échap permet de revenir en arrière. Après confirmation, une seconde tentative ne modifie ni la date effective ni le nombre de remises.
+
+\suite{Statistiques et interprétation du résultat}
+La confirmation de la remise de la gourde porte le nombre d’objets rendus à deux, pour quatre trouvailles. Le tableau présente aussi les pertes, les demandes encore en attente et la répartition par catégorie et par lieu.
+
+\ecran{stats1280}{Tableau de bord après la seconde restitution du jeu d’essai.}
+
+Lorsque le nombre de trouvailles est strictement positif, le calcul donne
+\[
+ T = \frac{\text{trouvailles restituées}}{\text{ensemble des trouvailles}}\times 100
+   = \frac{2}{4}\times100 = 50\,\%.
+\]
+Les deux pertes sont exclues du dénominateur. Une trouvaille réservée y reste incluse. S’il n’existe aucune trouvaille, l’application indique « Non applicable ».
+
+Le membre peut sélectionner une catégorie ou un lieu pour vérifier les annonces associées. Les lieux correspondent aux événements déclarés. Le tableau se recharge au retour sur la page et toutes les trente secondes lorsqu’elle est visible. La commande d’actualisation permet de vérifier une décision sans attendre ce délai.
+
+\suite{Adaptation au téléphone}
+L’application adapte les mêmes pages à la largeur disponible. Sur téléphone, un menu remplace la navigation horizontale, les cartes s’empilent et le bouton de recherche conserve un libellé accessible. Les captures ci-dessous ont été prises en émulation tactile à 390 pixels de largeur.
+
+\schema{Accueil, catalogue et détail d’une trouvaille en affichage mobile.}{
+\begin{minipage}{\linewidth}\centering
+\mobile{.281}{tactile390}\hfill
+\mobile{.281}{annoncesTactile390}\hfill
+\mobile{.281}{ficheTactile390}
+\end{minipage}}
+
+\subsection{Continuité de la recherche}
+Le membre peut partir de l’accueil, filtrer ses résultats, puis ouvrir la fiche des clés. Le nom du lieu et le statut restent associés à la carte. Le retour vers la liste conserve la recherche. Les captures incluent le contenu accessible par défilement, ce qui explique leurs hauteurs différentes.
+
+La version mobile est servie par le même projet React que la version de bureau. Elle utilise le navigateur du téléphone et ne nécessite pas d’installer une application séparée.

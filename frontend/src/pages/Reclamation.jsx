@@ -1,14 +1,16 @@
-import { useNavigate, useParams } from 'react-router-dom'
-import { LockKeyhole, Send } from 'lucide-react'
-import { Champ, Data, Retour, Entete, Notice, Vide } from '../components/Ui'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { Fingerprint, MessageCircle, Send } from 'lucide-react'
+import { BandeauFormulaire, Envoi, TexteCompte } from '../components/Formulaire'
+import { Champ, Data, Retour, Vide } from '../components/Ui'
 import DepotFichier from '../components/DepotFichier'
 import { useData, useEnvoi } from '../services/outils'
 import http from '../services/http'
 export default function Reclamation() {
+  const { state } = useLocation()
   const { id } = useParams()
   const path = '/annonces/' + id
   const source = useData(path)
-  const { busy, error, send } = useEnvoi()
+  const { busy, error, send, corriger } = useEnvoi()
   const navigate = useNavigate()
   function submit(e) {
     e.preventDefault()
@@ -19,43 +21,36 @@ export default function Reclamation() {
     })
   }
   return (
-    <section className="taille">
-      <Retour to={path}>Retour à la fiche</Retour>
-      <Data source={source}>
-        {(a) =>
-          a.peutReclamer ? (
-            <>
-              <Entete rubrique="Réclamation" titre={a.nom} />
-              <form className="panel pile" onSubmit={submit}>
-                <div className="conseil">
-                  <LockKeyhole />
-                  Seuls l’auteur de cette annonce et vous pouvez lire votre message, le signe distinctif et la
-                  preuve.
-                </div>
-                <Champ label="Message à l’auteur" name="message" error={error}>
-                  <textarea rows={3} maxLength={800} required />
-                </Champ>
-                <Champ label="Signe distinctif privé" name="justification" error={error}>
-                  <textarea
-                    rows={3}
-                    maxLength={1000}
-                    required
-                    placeholder="Quel détail permet de vous identifier comme propriétaire ?"
-                  />
-                </Champ>
-                <DepotFichier error={error} prive />
-                <Notice error={error} />
-                <button className="btn primary" disabled={busy}>
-                  <Send />
-                  Envoyer ma demande
-                </button>
-              </form>
-            </>
-          ) : (
-            <Vide>Vous ne pouvez pas réclamer cet objet.</Vide>
-          )
-        }
-      </Data>
-    </section>
+    <div className="cadre-site">
+      <section className="formulaire-objet">
+        <Retour to={path} state={state}>Retour à la fiche</Retour>
+        <Data source={source}>
+          {(a) =>
+            a.peutReclamer ? (
+              <>
+                <BandeauFormulaire annonce={a} />
+                <form onSubmit={submit} onInput={(e) => corriger(e.target.name)}>
+                  <Champ wide icone={MessageCircle} label="Message à l’auteur" name="message" error={error}>
+                    <TexteCompte maxLength={800} placeholder="Expliquez quand et où vous avez perdu cet objet…" />
+                  </Champ>
+                  <Champ icone={Fingerprint} label="Signe distinctif privé" name="justification" error={error}>
+                    <TexteCompte
+                      maxLength={1000}
+                      placeholder="Indiquez un détail absent de l’annonce que vous seul connaissez…"
+                    />
+                  </Champ>
+                  <DepotFichier error={error} corriger={corriger} prive />
+                  <Envoi prive busy={busy} error={error}>
+                    <Send aria-hidden="true" />Envoyer ma demande
+                  </Envoi>
+                </form>
+              </>
+            ) : (
+              <Vide>Vous ne pouvez pas réclamer cet objet.</Vide>
+            )
+          }
+        </Data>
+      </section>
+    </div>
   )
 }

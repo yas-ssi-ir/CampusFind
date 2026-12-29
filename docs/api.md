@@ -18,6 +18,14 @@ pm.environment.set("csrfValue", csrf.token)
 5. Pour les annonces et demandes, choisissez `form-data`. Donnez le type File uniquement à `photo` ou `preuve`. Laissez Postman construire la frontière multipart. Pour les objets JSON, utilisez `raw` et `application/json`. Les téléchargements de preuves sont des pièces jointes.
 6. Les dates d’événement suivent `AAAA-MM-JJ`. Une date de rendez-vous inclut une heure et un décalage ISO 8601. Le serveur normalise en UTC puis renvoie l’heure d’`Africa/Casablanca`. L’heure affichée peut donc différer de celle de la requête pour un même instant.
 
+## Inactivité et répétition
+
+À la connexion, le serveur initialise une échéance liée au délai de la session HTTP (45 minutes par défaut). Une requête authentifiée peut porter `X-Campus-Activite: 1` pour signaler une action. Le frontend le fait lors des écritures et sur une vérification de session déclenchée par le clavier ou le pointeur, au plus une fois par minute pour ces interactions. Pour un essai prolongé dans Postman, ajouter cet en-tête uniquement lors des actions manuelles. Cette indication ne donne aucun droit et ne remplace pas le jeton CSRF.
+
+Les lectures automatiques n’envoient pas ce signal. Le navigateur lit `X-Campus-Reste-Ms` sur GET /auth/csrf pour revérifier la session à l’échéance. Une activité dans un autre onglet peut avoir prolongé la session. À la première requête après expiration, le serveur invalide la session avant la restauration du contexte de sécurité. Une lecture privée nécessite alors une nouvelle connexion.
+
+Uniquement sur une répétition configurée en profil demo avec `CAMPUS_REPETITION`, GET /repetition permet à un membre de vérifier l’UUID de l’instance via le proxy. Le contrôleur vérifie le catalogue et exclut les ports MySQL 3306 et 3307. Un UUID différent ou une réponse autre que 200 interrompt le scénario. Voir [la recette](recette.md).
+
 ## Erreurs communes
 
 Réponses JSON, sauf contenu binaire et 204. Exemple réel de structure de validation, avec `champs` vide lorsque l’erreur ne vise aucun champ particulier.

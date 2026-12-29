@@ -1,0 +1,71 @@
+\chapter{RÉALISATION DE CAMPUSFIND}
+\section{Architecture de l’application}
+CampusFind utilise un client React et un serveur Spring Boot. Le navigateur envoie des requêtes au chemin \tech{/api}. En développement, Vite les transmet au serveur Java. Ce dernier vérifie l’identité et les autorisations avant d’accéder aux données \cite{projet}.
+
+\schema{Architecture de la démonstration locale.}{
+\begin{tikzpicture}[box/.style={bloc,text width=3.7cm,minimum height=1.4cm}]
+\node[box] (c) at (0,0){\textbf{Navigateur}\\React et Axios};
+\node[box] (v) at (5.6,0){\textbf{Vite}\\Interface et proxy};
+\node[box] (a) at (11.2,0){\textbf{Spring Boot}\\Sécurité et services};
+\node[box] (m) at (5.6,-3.05){\textbf{MySQL}\\Données et statuts};
+\node[box] (f) at (11.2,-3.05){\textbf{Stockage privé}\\Photos et pièces};
+\draw[lien] (c)--node[above,font=\scriptsize]{HTTP}(v);
+\draw[lien] (v)--node[above,font=\scriptsize]{/api}(a);
+\draw[lien] (a.south west)--node[leg,sloped]{JPA et JDBC}(m.north east);
+\draw[lien] (a)--node[leg]{Accès contrôlé}(f);
+\end{tikzpicture}}
+
+L’interface présente les champs, la sélection de fichiers et les retours de validation. Le serveur reçoit des objets de transfert, détermine les identités depuis la session et applique les règles dans les services. Il renvoie au navigateur les informations nécessaires à l’écran demandé.
+
+Le disque conserve les fichiers avec des noms générés. MySQL enregistre les références qui permettent au serveur de les retrouver. Les deux stockages doivent être sauvegardés ensemble. Restaurer uniquement les tables permettrait de retrouver une fiche, mais laisserait sa photographie inaccessible.
+
+\suite{Environnement et organisation du code}
+Le projet utilise les mêmes technologies pour les deux sprints. Les versions ci-dessous sont celles du projet documenté sous Windows. Les dépendances de l’interface sont verrouillées par le fichier \tech{package-lock.json}.
+
+\begin{grille}{Environnement technique du projet}{P{3.3cm}P{4.65cm}Y}
+\haut{Couche}&\haut{Outils}&\haut{Responsabilité}\\\midrule
+Interface & React 19, React Router 7, Bootstrap 5, Lucide & Afficher les pages, la navigation et les contrôles adaptatifs.\\
+Échanges & Axios, Vite 7, Node.js 24 & Préparer les requêtes et compiler les ressources web.\\
+Serveur & JDK 21, Spring Boot 3.5.16, Spring MVC & Exposer les opérations de consultation et de modification.\\
+Contrôles & Spring Security, Validation, PDFBox & Vérifier les sessions, les champs et les documents reçus.\\
+Persistance & JPA, Hibernate, MySQL 8.0.46, InnoDB & Conserver les relations, les transactions et les contraintes.\\
+Évolution & Flyway, Maven Wrapper & Appliquer les migrations V1 à V4 et construire le serveur.\\
+Recette & Vitest, MockMvc, Playwright & Tester les interactions, les services HTTP et les parcours navigateur.\\
+\end{grille}
+
+\subsection{Répartition des fichiers}
+Dans \tech{frontend/src}, les pages représentent les destinations de navigation. Les composants partagés regroupent la barre de recherche, les annonces, les formulaires et la confirmation. Le contexte d’authentification suit la session. Le module HTTP traite les réponses communes aux écrans.
+
+Dans \tech{backend}, un contrôleur traduit la requête en appel de service. Le service décide si l’action est autorisée et applique les changements dans une transaction. Les dépôts accèdent aux données. Lorsqu’un utilisateur refuse une demande, le service modifie cette demande uniquement, même si l’écran présente plusieurs cartes côte à côte.
+
+\suite{Session, droits et traitement des fichiers}
+\subsection{Connexion et changements d’onglet}
+Le navigateur demande les informations nécessaires à la protection CSRF avant la connexion. Après authentification, il relit l’identité auprès du serveur. Les écritures comportent un jeton de protection, y compris pour les formulaires qui envoient un fichier. Le serveur conserve la session et vérifie les mots de passe avec BCrypt.
+
+Les onglets d’un même profil partagent la session. Un changement de compte déclenche un signal local. L’interface retire les écrans du membre précédent et interroge le serveur pour obtenir la nouvelle identité. Si le stockage local est bloqué, le retour sur l’onglet provoque une nouvelle vérification.
+
+Le délai d’inactivité configuré est de 45 minutes. La lecture automatique des annonces ou des statistiques ne doit pas prolonger artificiellement cette durée. Les interactions au clavier et au pointeur sont signalées au plus une fois par minute pour ce contrôle.
+
+\subsection{Photographie et pièce justificative}
+\begin{grille}{Deux usages distincts du dépôt de fichiers}{P{3.1cm}YY}
+\haut{Caractéristique}&\haut{Photo de l’annonce}&\haut{Pièce de la demande}\\\midrule
+Finalité & Aider les membres à reconnaître un objet. & Étayer le signe distinctif transmis à l’auteur.\\
+Formats & JPEG ou PNG. & JPEG, PNG ou PDF lisible non protégé.\\
+Accès & Membres connectés. & Auteur de l’annonce et demandeur concerné.\\
+Obligation & Facultative. Une illustration de remplacement est prévue. & Facultative. Le texte de justification reste obligatoire.\\
+\end{grille}
+La taille maximale configurée par défaut est de 5 Mo par fichier. Le serveur vérifie le contenu reçu et limite la taille des images à 20 mégapixels. Un téléchargement passe par une route protégée, ce qui permet de vérifier à nouveau les droits au moment de la lecture.
+
+\subsection{Coupure pendant l’envoi}
+Le formulaire ouvert conserve les champs et le fichier sélectionné lors d’un échec temporaire. Si le serveur a déjà enregistré la publication, un second envoi pourrait créer un doublon. L’interface invite donc le membre à vérifier son espace avant de recommencer.
+
+\suite{Première utilisation et connexion}
+Sur l’accueil, un visiteur peut préparer sa recherche ou choisir de déclarer un objet. Si la destination est privée, le navigateur conserve le chemin demandé et présente le formulaire de connexion. Cette continuité évite de refaire le trajet depuis l’accueil.
+
+\ecran{connexion1280}{Connexion avant l’accès à une destination privée.}
+
+\subsection{Retour à la page demandée}
+Une personne saisit « calculatrice » dans la barre d’accueil avant de s’identifier. La destination garde le terme recherché. Après une connexion valide, la liste filtrée s’ouvre. Une tentative incorrecte laisse la personne sur le formulaire et aucune fiche privée n’est affichée.
+
+\subsection{Session expirée}
+Lorsque le serveur signale qu’une session a pris fin, l’espace personnel est retiré et la connexion redevient nécessaire. Ce comportement est particulièrement important sur un poste partagé. Le titre de l’onglet indique la rubrique courante sans reprendre le contenu d’une demande ni le nom de l’objet.

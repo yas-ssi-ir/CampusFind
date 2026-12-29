@@ -1,0 +1,385 @@
+.formulaire-objet {
+  --secondaire: clamp(12px, 1.42cqw, 16px);
+  --hauteur: clamp(120px, 13.3cqw, 154px);
+  --muted: #434456;
+  padding: 1.05cqw 3.75cqw 3.05cqw;
+  font-size: clamp(14px, 1.62cqw, 18px);
+  overflow-wrap: anywhere;
+}
+.formulaire-objet :is(.retour, .link) {
+  min-height: 36px;
+  font-size: .94em;
+  color: var(--bleu-lien);
+  gap: .4em;
+  letter-spacing: -.027em;
+  margin-bottom: 1.05cqw;
+}
+.formulaire-objet .retour:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Bandeau commun aux trois parcours */
+.bandeau-formulaire {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 15.2cqw;
+  padding: 2.35cqw 3.1cqw;
+  border-radius: 17px;
+  background: linear-gradient(110deg, #eeedfe, #deddfd 74%);
+}
+.bandeau-formulaire.trouvaille {
+  background: linear-gradient(110deg, #fff3e7, #fee8d1 74%);
+}
+.bandeau-formulaire .intitule {
+  width: 57%;
+}
+.bandeau-formulaire .rubrique,
+.bandeau-formulaire p,
+.bandeau-formulaire p span,
+.formulaire-objet label,
+.envoi, .envoi p {
+  display: flex;
+  align-items: center;
+}
+.bandeau-formulaire .rubrique {
+  gap: .7em;
+  text-transform: uppercase;
+  font-weight: 750;
+  letter-spacing: .11em;
+  font-size: clamp(11px, 1.41cqw, 16px);
+}
+.rubrique svg,
+.envoi p svg,
+.formulaire-objet label svg {
+  color: var(--bleu);
+}
+.bandeau-formulaire .rubrique svg {
+  width: 1.88em;
+  height: 1.88em;
+}
+.bandeau-formulaire .rubrique .lucide-lock-keyhole {
+  width: 1.35em;
+  height: 1.35em;
+}
+.bandeau-formulaire h1 {
+  font-size: 4.12cqw;
+  line-height: 1.18;
+  letter-spacing: -.027em;
+  word-spacing: normal;
+  margin-top: .84cqw;
+}
+.bandeau-formulaire p {
+  flex-wrap: wrap;
+  gap: .25em 1.1em;
+  margin-top: 1.1cqw;
+  font-size: 1.04em;
+}
+.bandeau-formulaire p strong {
+  color: var(--noir);
+  letter-spacing: -.036em;
+}
+.bandeau-formulaire p span {
+  gap: .4em;
+  font-size: .91em;
+}
+.bandeau-formulaire > img {
+  position: absolute;
+  z-index: -1;
+  right: 3.5cqw;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent, black 12%, black 94%, transparent),
+    linear-gradient(transparent, black 4%, black 94%, transparent);
+  mask-composite: intersect;
+}
+.bandeau-formulaire .boucle {
+  position: absolute;
+  z-index: -1;
+  right: 21.1cqw;
+  top: 28%;
+  width: 18cqw;
+  height: auto;
+  color: #7065df;
+  opacity: .7;
+}
+.trouvaille .boucle {
+  color: #db7626;
+}
+.photo-reclamee {
+  position: relative;
+  width: 11.8cqw;
+  aspect-ratio: 1;
+  margin-right: 2cqw;
+  border: 3px solid white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px #2121511f;
+}
+.photo-reclamee .sansphoto {
+  color: var(--bleu-lien);
+  background: #eeeeff;
+  font-size: 3cqw;
+}
+
+/* Champs et compteurs */
+.formulaire-objet form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 2.05cqw 2.5cqw;
+  margin-top: 2.6cqw;
+}
+.formulaire-objet .champ {
+  gap: .58em;
+}
+.formulaire-objet .champ.wide {
+  --hauteur: clamp(95px, 10.8cqw, 128px);
+}
+.formulaire-objet label {
+  font-size: 1.04em;
+  font-weight: 750;
+  gap: .48em;
+  line-height: 1.38;
+  letter-spacing: -.022em;
+}
+.formulaire-objet small {
+  font-size: var(--secondaire);
+  font-weight: 500;
+}
+.formulaire-objet :is(input:not([type=file]), select, textarea) {
+  min-height: clamp(45px, 5.1cqw, 58px);
+  border-radius: 12px;
+  padding: .72em .94em;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--noir);
+  box-shadow: 0 2px 4px #12164906;
+}
+.formulaire-objet [aria-invalid=false] {
+  border-color: #cccedc;
+}
+.formulaire-objet :is(input, textarea)::placeholder,
+.formulaire-objet :is(select, input[type=date]):invalid {
+  color: #62657a;
+  opacity: 1;
+}
+.formulaire-objet option {
+  color: var(--noir);
+}
+.formulaire-objet select {
+  cursor: pointer;
+}
+.texte-compte {
+  position: relative;
+}
+.formulaire-objet .texte-compte textarea {
+  display: block;
+  min-height: var(--hauteur);
+  height: var(--hauteur);
+  line-height: 1.55;
+  padding-bottom: 2.05em;
+}
+.texte-compte span {
+  position: absolute;
+  bottom: .6em;
+  right: 1.35em;
+  pointer-events: none;
+  color: #5d6074;
+  background: white;
+  letter-spacing: 0;
+  font-size: clamp(11px, 1.26cqw, 14px);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Le champ fichier natif couvre la zone de sélection, sous le bouton de retrait. */
+.upload {
+  position: relative;
+  flex-direction: column;
+  justify-content: center;
+  min-height: var(--hauteur);
+  border-radius: 12px;
+  background: #f7f7ff;
+  border: 1.5px dashed #8585f6;
+  gap: .33em;
+  padding: .85em;
+  text-align: center;
+  color: var(--bleu-lien);
+}
+.upload:hover {
+  background: #ececff;
+  border-color: var(--bleu);
+}
+.upload:has([aria-invalid=true]) {
+  border-color: #bd3939;
+}
+.upload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  height: 100%;
+}
+.upload strong {
+  font-weight: 740;
+}
+.upload small {
+  display: block;
+  margin-top: .33em;
+}
+.upload > svg {
+  width: 2.02em;
+  height: 2.02em;
+  stroke-width: 1.85;
+}
+.upload.choisi {
+  flex-direction: row;
+  justify-content: space-between;
+  text-align: left;
+  gap: .6em;
+  border-style: solid;
+}
+.upload img {
+  width: 24%;
+  max-height: 85px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.upload button {
+  position: relative;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  width: 44px;
+  height: 44px;
+  color: #a11d40;
+}
+.envoi {
+  justify-content: space-between;
+  gap: 1.7em;
+  margin-top: .65cqw;
+  padding-top: 2.1cqw;
+  border-top: 1px solid var(--bord-clair);
+}
+.envoi p {
+  gap: .8em;
+  font-size: var(--secondaire);
+  max-width: 34em;
+  line-height: 1.55;
+}
+.envoi p svg {
+  width: 1.7em;
+  height: 1.7em;
+}
+.envoi .bouton-bleu {
+  border: 0;
+  font-size: 1.06em;
+  border-radius: 12px;
+  gap: .72em;
+  min-height: clamp(48px, 5.5cqw, 60px);
+  padding: .8em 1.6em;
+  flex: none;
+}
+
+@container (max-width: 627px) {
+  .formulaire-objet {
+    padding: 1cqw 4.65cqw 6.4cqw;
+    --secondaire: 13px;
+    --hauteur: 126px;
+    font-size: 16px;
+  }
+  .formulaire-objet :is(.retour, .link) {
+    min-height: 44px;
+    font-size: 14px;
+    margin-bottom: .8cqw;
+  }
+  .bandeau-formulaire {
+    min-height: 30cqw;
+    padding: 4.25cqw;
+    border-radius: 14px;
+  }
+  .bandeau-formulaire .intitule {
+    width: 68%;
+  }
+  .bandeau-formulaire > img {
+    height: auto;
+    width: 35%;
+    right: .25cqw;
+  }
+  .bandeau-formulaire h1 {
+    font-size: clamp(21px, 6.12cqw, 36px);
+    margin-top: 1.6cqw;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  .bandeau-formulaire .boucle {
+    display: none;
+  }
+  .bandeau-formulaire .rubrique {
+    font-size: clamp(11px, 2.9cqw, 14px);
+    gap: .5em;
+    letter-spacing: .075em;
+  }
+  .photo-reclamee {
+    width: 23cqw;
+    margin-right: 0;
+  }
+  .bandeau-formulaire p {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+    font-size: clamp(13px, 3.7cqw, 16px);
+    margin-top: 2.7cqw;
+  }
+  .formulaire-objet form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 21px;
+  }
+  .formulaire-objet label {
+    font-size: 15px;
+  }
+  .formulaire-objet .champ {
+    gap: 8px;
+  }
+  .formulaire-objet :is(select, input:not([type=file])) {
+    min-height: 48px;
+  }
+  .formulaire-objet .champ.wide {
+    --hauteur: 118px;
+  }
+  .upload {
+    --hauteur: 112px;
+  }
+  .envoi {
+    flex-direction: column;
+    gap: 17px;
+    margin-top: 2px;
+    padding-top: 16px;
+  }
+  .envoi .bouton-bleu {
+    width: 100%;
+    font-size: 16px;
+    min-height: 51px;
+    padding-inline: 6px;
+  }
+}
+@container (max-width: 338px) {
+  .bandeau-formulaire h1 {
+    font-size: 7.5cqw;
+  }
+  .bandeau-formulaire .rubrique {
+    letter-spacing: 0;
+    font-size: 11px;
+  }
+  .formulaire-objet label, .upload.choisi {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .formulaire-objet small {
+    font-size: 12px;
+  }
+}

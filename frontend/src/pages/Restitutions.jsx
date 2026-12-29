@@ -1,13 +1,13 @@
-import { Link } from 'react-router-dom'
-import { MapPin, CalendarDays } from 'lucide-react'
+import { useOutletContext } from 'react-router-dom'
+import { ArrowUpRight, MapPin, CalendarDays, ShieldCheck } from 'lucide-react'
 import { date, instant, useData, useEnvoi } from '../services/outils'
 import http from '../services/http'
 import Choix from '../components/Choix'
-import { Data, Etat, Vide, Champ, Notice } from '../components/Ui'
-import Espace from '../components/Espace'
+import { Data, Vide, Champ, Notice } from '../components/Ui'
+import { Miniature, LienAnnonce, Statut } from '../components/FicheEspace'
 import ConfirmationRemise from '../components/ConfirmationRemise'
-function Remise({ r, reload }) {
-  const { busy, error, send } = useEnvoi()
+function Remise({ r, reload, annonce }) {
+  const { busy, error, send, corriger } = useEnvoi()
   const path = '/restitutions/' + r.id
   const champ = (s) => s + '-' + r.id
   function planifier(e) {
@@ -31,18 +31,18 @@ function Remise({ r, reload }) {
     fields: { [champ('lieuId')]: error?.fields?.lieuId, [champ('datePrevue')]: error?.fields?.datePrevue },
   }
   return (
-    <article className="panel pile">
+    <article className="bloc-espace remise">
       <div className="ligne">
-        <h3>
-          <Link to={'/annonces/' + r.annonceId}>{r.objet}</Link>
-        </h3>
-        <Etat code={r.statut} />
-      </div>
-      <div>
-        <small>Remise de l’objet</small>
-        <div>
-          <strong>{r.auteur}</strong> → {r.demandeur}
+        <div className="participants">
+          <Miniature annonce={annonce || { nom: r.objet }} />
+          <div>
+            <h3>{r.objet}</h3>
+            <small>{r.estAuteur
+              ? (r.dateEffective ? 'Remis à ' : 'À remettre à ') + r.demandeur
+              : (r.dateEffective ? 'Récupéré auprès de ' : 'À récupérer auprès de ') + r.auteur}</small>
+          </div>
         </div>
+        <Statut code={r.statut} />
       </div>
       {r.datePrevue && (
         <div className="meta">
@@ -59,15 +59,15 @@ function Remise({ r, reload }) {
       {r.dateEffective && <p>Remis le {date(r.dateEffective, true)}</p>}
       {r.statut === 'A_PLANIFIER' &&
         (r.estAuteur ? (
-          <form className="pile" onSubmit={planifier}>
+          <form className="planifier" onSubmit={planifier} onInput={(e) => corriger(e.target.name.split('-')[0])}>
             <Champ name={champ('lieuId')} label="Lieu de remise" error={erreurs}>
               <Choix source="/lieux" required />
             </Champ>
             <Champ name={champ('datePrevue')} label="Date et heure du rendez-vous (Maroc)" error={erreurs}>
               <input type="datetime-local" required />
             </Champ>
-            <button className="btn primary" disabled={busy}>
-              Planifier le rendez-vous
+            <button className="bouton-bleu" disabled={busy}>
+              <CalendarDays aria-hidden="true" />Planifier le rendez-vous
             </button>
           </form>
         ) : (
@@ -75,22 +75,28 @@ function Remise({ r, reload }) {
         ))}
       {r.estAuteur && r.statut === 'PLANIFIEE' && <ConfirmationRemise busy={busy} confirmer={confirmer} />}
       <Notice error={error} />
+      <LienAnnonce id={r.annonceId}>Voir l’annonce <ArrowUpRight aria-hidden="true" /></LienAnnonce>
     </article>
   )
 }
 export default function Restitutions() {
-  const source = useData('/restitutions', true)
+  const { remises } = useOutletContext()
+  const annonces = useData('/annonces')
+  const parId = new Map(annonces.data?.map((a) => [a.id, a]))
   return (
     <>
-      <Espace />
-      <Data source={source}>
+      <Notice error={annonces.error} retry={annonces.reload} />
+      <Data source={remises}>
         {(liste) =>
           liste.length ? (
-            <div className="cartes deux">
+            <>
               {liste.map((r) => (
-                <Remise key={r.id} r={r} reload={source.reload} />
+                <Remise key={r.id} r={r} reload={remises.reload} annonce={parId.get(r.annonceId)} />
               ))}
-            </div>
+              <p className="discretion"><ShieldCheck aria-hidden="true" />
+                Heure du Maroc. Seuls les deux participants voient le lieu et l’heure de la remise.
+              </p>
+            </>
           ) : (
             <Vide>Aucune remise pour le moment.</Vide>
           )

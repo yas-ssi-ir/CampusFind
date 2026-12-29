@@ -1,0 +1,54 @@
+\titrelibre{Introduction générale}
+Une étudiante perd sa calculatrice après un cours. Elle interroge ses camarades et parcourt les messages de sa promotion. Pendant ce temps, un autre étudiant l’a trouvée et a diffusé une photo dans un groupe différent. Les deux informations existent, mais rien ne garantit qu’elles se rencontreront. Même si l’étudiante aperçoit la photo, il reste à vérifier sa demande et à convenir d’une remise.
+
+Cette situation illustre le problème à l’origine de CampusFind. Une annonce remplit une première fonction en rendant un objet identifiable. La restitution impose ensuite une autre forme de communication. La personne qui détient l’objet doit pouvoir comparer des indices sans les publier, répondre à plusieurs demandes et garder la trace de la décision prise.
+
+Notre question de départ est la suivante. \textbf{Comment faciliter la recherche d’un objet sur le campus tout en réservant les indices de propriété aux personnes concernées et en assurant le suivi de la remise ?}
+
+Nous avons choisi de suivre une même trouvaille depuis sa déclaration jusqu’au tableau de bord. Une gourde bleue sert de fil conducteur. Deux membres la réclament et un seul obtient un rendez-vous. Ce cas donne un sens concret aux règles de visibilité, aux contraintes de la base de données et au calcul du taux de restitution. Les captures proviennent de l’application exécutée avec des données fictives.
+
+Le premier chapitre situe le besoin à l’ENSAO. Le deuxième traduit les douze récits utilisateur en règles et en modèles. Le troisième présente l’organisation des deux sprints, leurs estimations et les limites du suivi. Le quatrième relie les choix techniques aux écrans de l’application. Le dernier chapitre expose les résultats de recette, puis les vérifications à mener avant une expérimentation sur le campus.
+
+\chapter{PRÉSENTATION GÉNÉRALE DU PROJET}
+\section{Contexte et analyse de l’existant}
+À l’ENSA d’Oujda, un objet peut circuler entre des salles, des espaces communs et plusieurs promotions. Le lieu où l’objet a été vu pour la dernière fois et celui où il a été retrouvé peuvent différer. Pour retrouver une calculatrice oubliée en salle, il est donc utile de rechercher aussi les annonces publiées dans les lieux voisins.
+
+L’analyse de départ recense des difficultés d’usage. Elle ne fournit ni enquête chiffrée auprès des étudiants ni mesure du nombre de pertes. Nous les traitons comme des hypothèses de conception à vérifier sur le terrain.
+\begin{grille}{Difficultés de recherche et réponses retenues}{P{3.5cm}YY}
+\haut{Situation}&\haut{Conséquence}&\haut{Fonction retenue}\\\midrule
+Messages dispersés & Deux promotions ne voient pas les mêmes publications. & Un catalogue accessible aux membres.\\
+Description libre & Les termes « calculatrice » et « calculatrice scientifique » donnent des indices différents. & Un nom, une catégorie et une description.\\
+Flux chronologique & Une annonce utile disparaît sous les nouvelles publications. & Recherche et filtres combinables.\\
+Réponse publique & Un tiers peut recopier le détail qui identifie l’objet. & Une réclamation privée.\\
+Remise informelle & Une annonce peut encore attirer des demandes après le retour. & Des états distincts pour la réservation et la remise.\\
+\end{grille}
+
+\suite{Acteurs et responsabilités}
+Une même personne peut perdre un chargeur le matin et trouver des clés l’après-midi. Ses droits changent selon sa relation avec chaque annonce. Le serveur rattache donc une décision à l’auteur de la publication concernée.
+
+\begin{grille}{Droits et limites selon la situation du membre}{P{3.1cm}YY}
+\haut{Acteur}&\haut{Ce qu’il peut faire}&\haut{Limite}\\\midrule
+Visiteur & Consulter l’accueil et les consignes, préparer une recherche. & La consultation des fiches exige une connexion.\\
+Membre & Publier, rechercher, consulter le tableau de bord et son espace. & La connexion ne donne aucun accès aux demandes d’autrui.\\
+Demandeur & Décrire un signe distinctif, joindre une pièce et suivre sa demande. & Une seule demande par trouvaille, même après un refus.\\
+Auteur de la trouvaille & Examiner les demandes reçues, choisir le bénéficiaire et organiser la remise. & Il ne peut pas réclamer sa propre annonce.\\
+Bénéficiaire & Consulter les informations du rendez-vous. & Seul l’auteur peut confirmer la remise.\\
+\end{grille}
+
+\subsection{Objectifs du service}
+Trois résultats guident notre conception. Le premier est la possibilité de retrouver une annonce avec des informations incomplètes. Le deuxième est la possibilité de comparer plusieurs demandes sans divulguer leurs justificatifs. Le troisième est la conservation d’un historique qui distingue l’intention de rendre du retour effectif.
+
+\subsection{Un indicateur partagé}
+Les statistiques décrivent l’activité de l’ensemble du campus. Chaque membre connecté peut les consulter. La personne qui suit ces indicateurs n’a donc besoin ni d’un compte administrateur supplémentaire ni d’un accès aux conversations privées.
+
+\suite{Périmètre de la version étudiée}
+Le produit fonctionne dans un navigateur sur ordinateur et sur téléphone. Le même compte et les mêmes règles s’appliquent aux deux formats. Les membres disposent d’une recherche centrale, de deux formulaires de déclaration et d’un espace personnel.
+
+\ecran{accueil1280}{Accueil d’un membre avant la publication de la gourde.}
+
+\subsection{Frontière du projet}
+Le projet couvre le suivi numérique d’une remise en main propre. L’auteur choisit le bénéficiaire à partir des informations reçues. L’application ne certifie pas juridiquement la propriété d’un objet et ne constate pas elle-même l’échange physique.
+
+La version de démonstration utilise des comptes préparés localement. L’inscription publique, la connexion à un annuaire institutionnel, l’envoi de notifications externes et le rapprochement automatique des annonces restent en dehors du périmètre. Une perte publiée conserve son propre historique, même lorsqu’une trouvaille similaire est restituée.
+
+Ces choix conduisent à séparer trois notions dans la conception qui suit. L’annonce décrit l’objet, la réclamation porte la demande d’un membre et la restitution enregistre le suivi de l’échange.

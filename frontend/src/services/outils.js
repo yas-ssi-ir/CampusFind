@@ -35,21 +35,31 @@ export function useData(path, auto = false) {
   const reload = useCallback(() => change((x) => x + 1), [])
   useEffect(() => {
     let live = true
-    const load = () =>
+    let latest = 0
+    const load = () => {
+      const request = ++latest
       read(path)
         .then((data) => {
-          if (live) set({ data, path })
+          if (live && request === latest) set({ data, path, updatedAt: Date.now() })
         })
         .catch((error) => {
-          if (live) set({ error, path })
+          if (!live || request !== latest) return
+          const temporary = !error.response || error.response.status >= 500
+          set((previous) => temporary && previous.path === path
+            ? { ...previous, error }
+            : { error, path })
         })
+    }
+    const refresh = () => {
+      if (!document.hidden) load()
+    }
     load()
-    const timer = auto ? setInterval(load, 30000) : null
-    if (auto) window.addEventListener('focus', load)
+    const timer = auto ? setInterval(refresh, 30000) : null
+    if (auto) window.addEventListener('focus', refresh)
     return () => {
       live = false
       clearInterval(timer)
-      window.removeEventListener('focus', load)
+      window.removeEventListener('focus', refresh)
     }
   }, [path, seq, auto])
   return { reload, ...(value.path === path ? value : {}) }
@@ -58,6 +68,12 @@ export function useEnvoi() {
   const lock = useRef(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
+  function corriger(nom) {
+    if (!error?.fields?.[nom]) return
+    const fields = { ...error.fields }
+    delete fields[nom]
+    setError(Object.keys(fields).length ? { message: error.message, fields } : null)
+  }
   async function send(action) {
     if (lock.current) return
     lock.current = true
@@ -72,5 +88,5 @@ export function useEnvoi() {
       setBusy(false)
     }
   }
-  return { busy, error, send }
+  return { busy, error, send, corriger }
 }

@@ -1,6 +1,6 @@
 # Les deux sprints et le travail à cinq
 
-Les 12 tickets sont implémentés dans la même application. Les branches, responsables et messages ci-dessous sont des **propositions pour les revues et les évolutions**. Ils ne simulent pas un historique de contributions. Aucune opération distante n’a été effectuée. Les dix jours par sprint du plan restent une estimation pédagogique.
+Les 12 tickets sont implémentés dans la même application. Les branches, responsables et messages ci-dessous sont des **propositions pour les revues et les évolutions**. Ils ne simulent pas un historique de contributions. Le premier push sur main est confirmé par la responsable du projet. Les dix jours par sprint du plan restent une estimation pédagogique.
 
 Les fichiers React sont sous `frontend/src`. Le code Java est dans `backend/src/main/java/ma/ensao/campusfind` et les tests dans le même package sous `src/test/java`. Toutes les routes HTTP sont préfixées par `/api`. Les formulaires utilisent les DTO de `Contrat.java`. Les tests React sont centralisés dans `test/campus.test.jsx`. La vérification navigateur est dans `tests-e2e/parcours.py`.
 
@@ -47,38 +47,9 @@ M4 part de la liste du premier sprint et coordonne Axios. US09 dépend de la fic
 | `feature/SCRUM-20-confirmation` | SCRUM-20 Préserver la date effective | Répéter la confirmation et vérifier l’historique. |
 | `feature/SCRUM-21-statistiques` | SCRUM-21 Contrôler les indicateurs | Vérifier les répartitions, 25 %, 50 % et le cas sans trouvaille. |
 
-## Publier le projet initial sur GitHub
+## Rejoindre le dépôt existant
 
-Ces commandes sont destinées à l’équipe. Une seule personne effectue la publication initiale.
-
-1. Sur GitHub, créez un dépôt personnel privé nommé `campus-find`, vide, sans README automatique, licence ou fichier gitignore. Copiez son URL HTTPS depuis le bouton **Code**.
-2. Ouvrez un PowerShell à la racine du dossier extrait. Inspectez le contenu avant le commit. Les exemples fictifs sont destinés à être partagés. Aucun fichier utilisateur, mot de passe, répertoire de dépendances ou journal ne doit être indexé.
-
-```powershell
-Set-Location "$HOME\ProjetsCampus\campus-find"
-git init -b main
-git status --short
-git add .gitignore .gitattributes .env.example README.md backend frontend scripts docs demo tests-e2e
-git diff --cached --stat
-git diff --cached --check
-git commit -m "Intégrer CampusFind et les tests des deux sprints"
-$depot = Read-Host "URL HTTPS du depot vide que vous avez cree"
-git remote add origin $depot
-git remote -v
-git push -u origin main
-```
-
-Si le dossier provient déjà d’un clonage, vérifiez `git remote -v` et son historique avant toute action. N’initialisez pas un second dépôt et ne forcez pas un envoi sur un historique existant.
-
-3. Dans le dépôt, ouvrez **Settings → Collaborators → Add people**. Invitez individuellement les quatre autres comptes GitHub. Demandez à chacun d’accepter son invitation. [Guide GitHub des invitations](https://docs.github.com/fr/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository).
-4. Chaque autre membre exécute ces commandes dans un dossier où `campus-find` n’existe pas encore.
-
-```powershell
-$depot = Read-Host "URL HTTPS recue du responsable du depot"
-git clone $depot campus-find
-Set-Location .\campus-find
-git status
-```
+Le [dépôt CampusFind](https://github.com/yas-ssi-ir/CampusFind) existe déjà. Les membres disposant des droits peuvent le cloner sur un nouveau poste. Sur une copie existante, vérifier la branche, l’état et l’historique avant toute intégration. Ne pas relancer l’initialisation.
 
 Reprendre le [README](../README.md) pour installer les outils et bases **sur chaque poste**, sans extraire à nouveau l’archive. Git partage les sources. Les cinq personnes ont leurs propres bases et mots de passe. Pour la présentation, utilisez ensemble les trois sessions d’une seule instance.
 

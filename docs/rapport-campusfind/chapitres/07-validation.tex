@@ -1,0 +1,99 @@
+\chapter{TESTS, VALIDATION ET BILAN}
+\section{Démarche de recette}
+Un ticket déclaré terminé indique l’état du tableau de suivi. Pour conclure qu’une fonction répond au besoin, nous avons aussi examiné le résultat visible et les données enregistrées. Les résultats de ce chapitre proviennent des essais consignés dans la recette et le journal du projet \cite{recette}.
+
+\subsection{Conditions de fin de travail}
+Nous avons retenu une grille de lecture commune pour la recette. Elle précise ce qu’un membre de l’équipe doit pouvoir montrer en revue. Les opérations sensibles font l’objet d’un essai autorisé et d’un essai refusé.
+\begin{enumerate}
+\item Reproduire le besoin avec un compte approprié et contrôler la réponse obtenue après rechargement.
+\item Présenter le comportement avec une saisie incorrecte, une liste vide ou un accès interdit selon la fonction.
+\item Contrôler les modifications d’état dans les autres écrans concernés.
+\item Vérifier la navigation au clavier et le rendu sur une largeur réduite.
+\item Associer le cas à un test ou à un scénario reproductible et préciser les limites de la vérification.
+\end{enumerate}
+
+\subsection{Environnements séparés}
+Les essais Java utilisent une instance MySQL de test dédiée. Ils recréent leurs données entre les méthodes. La répétition sous Chrome dispose d’une autre instance de démonstration et d’un autre répertoire de stockage. Son scénario modifie durablement les annonces. Il ne doit donc pas être lancé sur la base destinée à la soutenance.
+
+\suite{Traçabilité des douze besoins}
+La grille synthétise les résultats obtenus sur les jeux d’essai. Les trois gourdes utilisées pour vérifier les filtres appartiennent aux tests d’intégration. La répétition en navigateur utilise une seule gourde bleue.
+
+\begin{grille}[\footnotesize]{Scénarios de recette du premier sprint}{P{2.05cm}YY}
+\haut{Test et US}&\haut{Action contrôlée}&\haut{Résultat observé}\\\midrule
+T01, US01 & Demander un écran privé, se connecter puis se déconnecter. & La destination est restaurée. L’accès privé est bloqué après la déconnexion.\\
+T02, US02 & Publier la gourde avec une photo. Essayer une date future et un faux JPEG. & L’annonce valide est disponible. Les entrées incorrectes sont rejetées.\\
+T03, US03 & Publier une écharpe sans photo. & La perte reste en recherche avec une icône de remplacement.\\
+T04, US04 & Comparer catalogue et espaces personnels de deux membres. & Les annonces communes restent visibles et chaque espace isole ses publications.\\
+T05, US05 & Ouvrir la même fiche sous deux identités puis chercher une fiche absente. & Les commandes diffèrent selon le membre. La fiche absente renvoie 404.\\
+\end{grille}
+
+\begin{grille}[\footnotesize]{Scénarios de recette du deuxième sprint}{P{2.05cm}YY}
+\haut{Test et US}&\haut{Action contrôlée}&\haut{Résultat observé}\\\midrule
+T06, US07 & Chercher dans le nom, la description, la catégorie et le lieu. & Les correspondances sont retrouvées sur les quatre champs.\\
+T07, US08 & Limiter les trois gourdes aux trouvailles puis à un lieu. & Le résultat passe de trois à deux puis à une annonce.\\
+T08, US09 & Joindre un PDF fictif et tenter de le lire depuis un compte tiers. & Les deux participants peuvent l’ouvrir. Le tiers reçoit 403.\\
+T09, US10 & Accepter une demande concurrente puis tester un refus isolé sur un autre objet. & Une seule réservation dans le premier cas. L’autre demande reste ouverte dans le second.\\
+T10, US06 & Planifier une remise et consulter les deux espaces. & Le lieu et l’heure concordent pour les deux participants.\\
+T11, US11 & Confirmer la remise deux fois. & Une date effective est conservée. La seconde confirmation reçoit 409.\\
+T12, US12 & Comparer les indicateurs avant et après confirmation. & Le taux passe de 25 à 50\,\% sur quatre trouvailles.\\
+\end{grille}
+
+\suite{Démonstration de bout en bout}
+Le scénario utilise trois profils de navigateur distincts afin que chaque membre conserve sa propre session. Amal publie la gourde. Bilal transmet une demande avec une pièce de test. Chaïma envoie une demande concurrente et tente d’accéder au justificatif de Bilal. Le contrôle d’accès doit la bloquer, bien qu’elle soit elle-même demandeuse sur cette annonce.
+
+\begin{grille}{Évolution du jeu de démonstration au cours du parcours}{Yrrrrr}
+\haut{Moment}&\haut{Total}&\haut{Pertes}&\haut{Trouvés}&\haut{Rendus}&\haut{Taux}\\\midrule
+Avant la publication&5&2&3&1&33,3\,\%\\
+Après la publication&6&2&4&1&25\,\%\\
+Deux demandes déposées&6&2&4&1&25\,\%\\
+Demande acceptée&6&2&4&1&25\,\%\\
+Rendez-vous fixé&6&2&4&1&25\,\%\\
+Remise confirmée&6&2&4&2&50\,\%\\
+\end{grille}
+
+\subsection{Ce que vérifient les chiffres}
+Les deux demandes en attente n’ajoutent aucune annonce. Si un calcul comptait une ligne par réclamation, la gourde apparaîtrait deux fois. La stabilité des six annonces pendant l’examen des demandes permet de repérer ce type d’erreur.
+
+L’acceptation retire les deux demandes de la file d’attente. Une seule est acceptée, l’autre est refusée. Le nombre d’objets rendus reste égal à un jusqu’à la confirmation. Cette étape donne un moyen simple de vérifier que le tableau de bord ne confond pas réservation et restitution.
+
+\subsection{Scénarios complémentaires}
+Après le relevé à six annonces, la répétition se poursuit sur la calculatrice. Un refus manuel laisse la seconde demande en attente. Le membre publie ensuite une écharpe sans photographie. Cette septième annonce est une perte. Elle explique pourquoi la base en fin de répétition peut contenir davantage de fiches que la capture du tableau de bord.
+
+\suite{Résultats techniques et incidents corrigés}
+Les campagnes successives portent sur des versions et des niveaux différents. Le bilan Java correspond à la campagne métier sous MySQL 8.0.46. Le bilan React correspond à la revue des interfaces du 28 décembre 2026.
+
+\begin{grille}{Résultats consignés dans le journal de vérification}{P{3.4cm}P{3.6cm}Y}
+\haut{Vérification}&\haut{Résultat}&\haut{Portée de l’essai}\\\midrule
+Maven, profil test & 19 tests sur 19 réussis & Contrôles d’accès, états et transactions de la campagne métier.\\
+Vitest & 57 tests sur 57 réussis & Composants, formulaires, navigation et changements de session.\\
+ESLint et Vite & Contrôles réussis & Analyse du code et compilation de l’interface.\\
+Chrome & Parcours complet réussi & Trois comptes de démonstration et aucune erreur de console relevée.\\
+Edge & 15 vues, 6 largeurs & Réponses simulées et textes longs. Aucun débordement horizontal détecté.\\
+\end{grille}
+Les exécutions antérieures de sous-ensembles de tests ne sont pas additionnées à ces résultats.
+
+\subsection{Défauts observés puis corrigés}
+Après application d’un filtre, le clavier perdait sa position car la liste était reconstruite. La nouvelle version place le focus sur le nombre de résultats. La fermeture des suggestions restitue la main au champ de recherche. Chaque page reçoit également un titre d’onglet distinct.
+
+Une correction de formulaire pouvait laisser une erreur affichée après modification de la valeur. Le traitement distingue désormais le champ corrigé des erreurs encore actives. Le retrait d’un fichier refusé n’efface pas le message associé à un autre champ.
+
+\subsection{Vérification d’une décision simultanée}
+Le test d’intégration lance deux tentatives concurrentes sur la même annonce. Une requête aboutit et l’autre reçoit un conflit 409. Une panne simulée avant validation laisse les deux demandes en attente et aucune remise créée. Ces deux essais évaluent respectivement l’exclusion des décisions concurrentes et l’annulation de la transaction.
+
+\suite{Limites et améliorations prioritaires}
+La recette établit le comportement du prototype sur les scénarios testés. Elle ne mesure ni l’usage du service par la population de l’école ni sa capacité à traiter les volumes d’une année universitaire.
+
+\begin{grille}{Améliorations et critères de vérification proposés}{P{3.3cm}YY}
+\haut{Sujet}&\haut{Limite observée}&\haut{Prochain contrôle}\\\midrule
+Envoi interrompu & La coupure a été simulée avant réception par l’API. Une réponse peut aussi se perdre après validation. & Simuler la perte de réponse et vérifier qu’un nouvel essai ne crée pas deux publications.\\
+Durée de session & L’échéance courte simulée a fonctionné. & Laisser une session inactive pendant 45 minutes réelles et vérifier le retrait des vues privées.\\
+Stockage local & Le retour sur l’onglet a été simulé avec le stockage bloqué. & Déconnecter un véritable second onglet dans cette configuration et revenir au premier.\\
+Accessibilité & L’émulation tactile et le clavier couvrent une partie des usages. & Tester sur téléphone physique et avec un lecteur d’écran.\\
+Recherche & Le catalogue de démonstration contient peu d’objets. & Mesurer la latence sur un volume représentatif et évaluer la pagination.\\
+Pilotage & L’historique des transitions Jira est incomplet. & Enregistrer les changements au moment où ils surviennent et conserver les états de début et de fin.\\
+\end{grille}
+
+\subsection{Perspective d’expérimentation}
+Une expérimentation limitée à un groupe volontaire permettrait de mesurer le temps nécessaire pour retrouver une annonce, les abandons pendant une réclamation et les difficultés rencontrées au rendez-vous. Il faudrait auparavant convenir avec l’établissement des modalités d’accès, de la durée de conservation des pièces et de la personne responsable du suivi.
+
+Le premier indicateur à observer serait la proportion de recherches qui conduisent à la bonne fiche. Un taux de restitution élevé ne permet pas à lui seul de savoir si les utilisateurs trouvent facilement ce qu’ils cherchent.

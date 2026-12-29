@@ -1,0 +1,109 @@
+\appendix
+\chapter{CONTRAT DE L’API}
+\section{Principales opérations}
+Le tableau utilise des identifiants symboliques. La lettre \(a\) désigne une annonce, \(r\) une réclamation et \(t\) une restitution. Les chemins se lisent après le préfixe \tech{/api}. Les valeurs numériques sont celles que le serveur renvoie au cours de la démonstration.
+
+\begin{grille}[\footnotesize]{Routes de consultation et de modification}{lP{6.75cm}Y}
+\haut{Méthode}&\haut{Chemin relatif}&\haut{Usage}\\\midrule
+GET & \tech{/auth/csrf} et \tech{/auth/me} & Préparer la session et relire l’identité selon les droits.\\
+POST & \tech{/auth/login} et \tech{/auth/logout} & Ouvrir ou fermer la session.\\
+GET & \tech{/campus}, \tech{/categories}, \tech{/lieux} & Lire les consignes et les référentiels. Les lieux exigent une session.\\
+GET & \tech{/annonces} et \tech{/annonces/}\(a\) & Rechercher ou lire une fiche.\\
+POST & \tech{/annonces} & Créer une annonce.\\
+GET & \tech{/annonces/}\(a\)\tech{/photo} & Lire la photo d’une fiche.\\
+POST & \tech{/annonces/}\(a\)\tech{/reclamations} & Créer une demande.\\
+GET & \tech{/me/annonces}, \tech{/me/reclamations} & Retrouver ses propres démarches.\\
+GET & \tech{/reclamations/recues} & Examiner les demandes reçues.\\
+GET & \tech{/reclamations/}\(r\)\tech{/preuve} & Télécharger une pièce autorisée.\\
+PATCH & \tech{/reclamations/}\(r\)\tech{/decision} & Accepter ou refuser.\\
+GET & \tech{/restitutions} & Lister ses remises.\\
+PATCH & \tech{/restitutions/}\(t\)\tech{/planifier} & Choisir le lieu et la date.\\
+PATCH & \tech{/restitutions/}\(t\)\tech{/confirmer} & Clôturer la remise.\\
+GET & \tech{/statistiques} & Lire les indicateurs du campus.\\
+\end{grille}
+
+\suite{Exemples de lecture et de contrôle}
+Une liste filtrée sur la gourde peut être obtenue avec la requête suivante, dans une session membre. Elle ne contient aucune donnée de connexion.
+\begin{center}
+\tech{GET /api/annonces?q=gourde\&type=TROUVE\&statut=DISPONIBLE}
+\end{center}
+Avant l’acceptation, la gourde bleue figure dans la réponse. Après réservation, elle disparaît de cette liste mais reste accessible dans le catalogue sans filtre de disponibilité.
+
+\begin{grille}{Interprétation des réponses reçues par l’interface}{P{2cm}P{4.3cm}Y}
+\haut{Code}&\haut{Situation}&\haut{Comportement attendu}\\\midrule
+200 & Lecture ou décision réussie. & Afficher le résultat mis à jour.\\
+201 & Création réussie. & Utiliser l’identifiant retourné pour retrouver le nouvel élément.\\
+204 & Opération réussie sans corps de réponse. & Actualiser la session ou le suivi de la remise.\\
+400 & Valeur ou fichier invalide. & Signaler la correction nécessaire à proximité du champ.\\
+401 & Identification requise ou incorrecte. & Proposer une nouvelle connexion.\\
+403 & Accès interdit ou contrôle CSRF en échec. & Bloquer l’opération et ne pas révéler la pièce demandée.\\
+404 & Référence inconnue. & Indiquer l’absence de la fiche ou du fichier.\\
+409 & Décision déjà prise ou état incompatible. & Relire les données avant une nouvelle action.\\
+\end{grille}
+
+\subsection{Exemple de validation métier}
+Sur une trouvaille encore disponible, une première demande valide reçoit un identifiant. Une nouvelle tentative du même membre est rejetée. Si le même membre fournit un indice pour un autre objet, la combinaison est différente et peut être acceptée. Ce contrôle doit donc utiliser simultanément l’identifiant du demandeur et celui de l’annonce.
+
+\chapter{GUIDE DE DÉMONSTRATION}
+\section{Préparer la séance}
+Utiliser une instance de démonstration préparée pour la présentation, avec cinq annonces et trois profils de navigateur distincts. Ne projeter ni la saisie des identifiants ni le contenu des fichiers privés. Les temps indiqués constituent une proposition de conduite de séance.
+
+\begin{grille}{Démonstration en sept minutes à cinq voix}{P{2.5cm}P{2.6cm}Y}
+\haut{Temps}&\haut{Intervention}&\haut{Geste et observation}\\\midrule
+0 à 1 min & Safa & Exposer la difficulté de recherche et le parcours retenu. Afficher les cinq annonces de départ.\\
+1 à 2 min & Chifae & Publier la gourde avec le compte A. Vérifier le lieu, la date et la disponibilité sur la fiche.\\
+2 à 3 min 30 & Lamyae & Rechercher « gourde » avec B, filtrer les trouvailles et retrouver la fiche publiée par A.\\
+3 min 30 à 5 min & Salma & Déposer la demande de B puis celle de C. Montrer la décision de A et les deux réponses différentes.\\
+5 à 7 min & Yassir & Planifier et confirmer l’échange fictif avec A. Vérifier l’historique et expliquer le passage de 25 à 50\,\%.\\
+\end{grille}
+\terme{Contrôle final} Les six annonces comprennent quatre trouvailles, dont deux rendues, et deux pertes. Si la salle exige une seconde démonstration, utiliser une répétition indépendante. Un redémarrage du serveur conserve les données existantes.
+
+\suite{Contenu du dossier de livraison}
+Le dossier de livraison permet de retrouver le produit, les décisions et les éléments de vérification. L’organisation proposée distingue les fichiers techniques des pièces de pilotage. Les documents cités dans le dossier initial restent à réunir par l’équipe lorsque leurs originaux sont nécessaires.
+
+\begin{grille}{Classement proposé des pièces de soutenance}{P{3.9cm}Y}
+\haut{Dossier}&\haut{Contenu attendu}\\\midrule
+Présentation générale & Sujet, membres du groupe, encadrement, liens de travail et procédure de démarrage.\\
+Gestion Scrum & Product Backlog, conditions de fin, plannings, états du tableau, comptes rendus des revues et des rétrospectives.\\
+Outils de pilotage & WBS, Gantt, matrices RACI, registre des risques et bilan des écarts documentés.\\
+Application & Sources du projet, versions des dépendances, guide local, recette et éventuelle vidéo de démonstration.\\
+Rapport et oral & Rapport PDF, sources LaTeX, captures de démonstration, support de présentation et scénario oral.\\
+\end{grille}
+
+\subsection{Contrôles avant la séance}
+\begin{enumerate}
+\item Vérifier que l’interface et l’API visent la même démonstration. Comparer la liste des catégories et compter les annonces initiales.
+\item Vérifier les trois sessions dans des profils différents. Deux onglets d’un même profil servent à tester la déconnexion commune.
+\item Préparer la photo de démonstration et un justificatif strictement fictif. Vérifier que les données personnelles et les mots de passe restent hors de la projection.
+\item Tester la navigation au clavier et le zoom du navigateur sur le vidéoprojecteur. Conserver le PDF en secours pour expliquer un écran en cas d’indisponibilité.
+\end{enumerate}
+
+\chapter{PARCOURS SUR PETIT ÉCRAN}
+\section{Consignes, déclaration et demande}
+Ces trois vues montrent le passage à une colonne. Sur un écran étroit, le groupe de champs se lit de haut en bas et la commande de publication suit le dépôt de fichier.
+
+\schema{Consignes, formulaire de perte et réclamation en émulation tactile.}{
+\begin{minipage}{\linewidth}\centering
+\mobile{.262}{campusTactile390}\hfill
+\mobile{.262}{perteTactile390}\hfill
+\mobile{.262}{reclamationTactile390}
+\end{minipage}}
+La photo d’une perte est facultative. Une réclamation exige un signe distinctif, même si le membre ne joint aucun fichier.
+
+\suite{Publications, rendez-vous et historique}
+En affichage étroit, une liste de rubriques remplace les onglets de l’espace personnel. Les captures suivantes ont été prises sur le jeu initial, avant l’ajout de la gourde. Elles présentent une remise déjà terminée pour les écouteurs.
+
+\schema{Trois rubriques de l’espace personnel sur téléphone émulé.}{
+\begin{minipage}{\linewidth}\centering
+\includegraphics[width=.304\linewidth]{espaceTactileMes390.png}\hfill
+\includegraphics[width=.304\linewidth]{espaceTactileRendez-vous390.png}\hfill
+\includegraphics[width=.304\linewidth]{espaceTactileHistorique390.png}
+\end{minipage}}
+\subsection{Lecture des indicateurs initiaux}
+\noindent\begin{minipage}[c]{.28\linewidth}\centering
+\includegraphics[height=5.8cm]{statsTactile390.png}
+\end{minipage}\hfill\begin{minipage}[c]{.68\linewidth}
+Au début de la répétition, une seule des trois trouvailles a été restituée. Le taux initial est donc de \(1/3\), soit environ 33,3\,\%. La vue mobile empile les répartitions par catégorie et par lieu.
+
+Après la publication puis la remise de la gourde, ce même calcul donne \(2/4\). Les deux captures illustrent des moments différents de la démonstration.
+\end{minipage}

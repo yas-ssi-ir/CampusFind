@@ -1,0 +1,76 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[margin=2.5cm,footskip=1.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage{graphicx,booktabs,tabularx,amsmath,enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit}
+\usepackage{caption}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\setotherlanguage{arabic}
+\setmainfont{Latin Modern Roman}[SmallCapsFont={Latin Modern Roman Caps},BoldFeatures={SmallCapsFont={Latin Modern Roman Caps}}]
+\IfFontExistsTF{Amiri}{\newfontfamily\arabicfont[Script=Arabic,Scale=1.16]{Amiri}}{\newfontfamily\arabicfont[Script=Arabic,Scale=1.16]{Times New Roman}}
+
+\hypersetup{pdftitle={CampusFind — Gestion des objets perdus et trouvés à l’ENSAO},pdfauthor={Yassir LASRI, Lamyae BERRADA GOUZI, Safa HILAL, Salma BOUINCHA, Chifae KADDAR},pdfsubject={Gestion de projet informatique — MGSI 5}}
+\graphicspath{{figures/}}
+\definecolor{violetUMP}{HTML}{880088}
+\definecolor{encre}{HTML}{293E64}
+\definecolor{brume}{HTML}{F0F4FA}
+\definecolor{vert}{HTML}{18695F}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1.4em}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{4pt}
+\setlist{itemsep=3pt,topsep=5pt,leftmargin=1.7em}
+\linespread{1.09}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=period,skip=7pt}
+\captionsetup[table]{position=above,name=Tableau}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\haut}[1]{\textbf{#1}}
+\newcommand{\titrelibre}[1]{\clearpage\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\newcommand{\suite}[1]{\clearpage\section{#1}}
+\newcommand{\terme}[1]{\par\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\us}[1]{US#1}
+\newcommand{\tech}[1]{\texttt{\small #1}}
+\newcommand{\ecran}[3][.98]{\par\smallskip\begingroup\centering
+  \setlength{\fboxsep}{0pt}\fcolorbox{black!22}{white}{\includegraphics[width=#1\linewidth,height=.485\textheight,keepaspectratio]{#2.png}}\par
+  \captionof{figure}{#3}\par\endgroup}
+\newcommand{\schema}[2]{\par\smallskip\begingroup\centering #2\par\captionof{figure}{#1}\par\endgroup}
+\NewDocumentEnvironment{grille}{O{\small}mm+b}{\par\medskip\begingroup#1\renewcommand{\arraystretch}{1.24}
+\captionof{table}{#2}\noindent\begin{tabularx}{\linewidth}{@{}#3@{}}\toprule #4\bottomrule\end{tabularx}\par\endgroup\smallskip}{}
+\newcommand{\mobile}[2]{\begin{minipage}[t]{#1\linewidth}\vspace{0pt}\includegraphics[width=\linewidth]{#2.png}\end{minipage}}
+\tikzset{bloc/.style={draw=encre,rounded corners=2pt,fill=brume,align=center,inner sep=6pt,font=\small},
+lien/.style={-{Stealth[length=2.4mm]},draw=encre,semithick},
+leg/.style={fill=white,inner sep=2pt,font=\footnotesize,align=center},
+entite/.style={draw=encre,fill=brume,inner sep=5pt,align=left,font=\footnotesize,text width=3.5cm}}
+
+% Compatibilité avec certaines versions de bidi et array.
+\providecommand{\UseMathForPositioningText}{}
+\begin{document}
+\input{chapitres/00-garde}
+\pagenumbering{roman}
+\input{chapitres/01-liminaires}
+\clearpage
+\begingroup
+\linespread{1.0}\selectfont\setlength{\parskip}{0pt}
+\tableofcontents
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Table des figures}\listoffigures
+\clearpage\phantomsection\addcontentsline{toc}{chapter}{Liste des tableaux}\listoftables
+\endgroup
+\clearpage\pagenumbering{arabic}
+\input{chapitres/02-contexte}
+\input{chapitres/03-besoins}
+\input{chapitres/04-pilotage}
+\input{chapitres/05-realisation}
+\input{chapitres/06-interfaces}
+\input{chapitres/07-validation}
+\input{chapitres/08-conclusion}
+\input{chapitres/09-annexes}
+\end{document}

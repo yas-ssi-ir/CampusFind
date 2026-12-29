@@ -1,17 +1,19 @@
 import { Search } from 'lucide-react'
-export default function BarreRecherche({ q }) {
+
+export default function BarreRecherche(props) {
   return (
-    <div className="cherche">
-      <Search />
+    <div className="recherche-express">
+      <Search aria-hidden="true" />
       <input
         aria-label="Rechercher un objet"
         type="search"
         name="q"
-        defaultValue={q || ''}
-        placeholder="Objet, mot-clé, lieu…"
+        placeholder="Objet, lieu, mot-clé…"
+        {...props}
       />
-      <button className="btn primary compact" type="submit">
-        Rechercher
+      <button className="bouton-bleu" type="submit" aria-label="Rechercher">
+        <span>Rechercher</span>
+        <Search aria-hidden="true" />
       </button>
     </div>
   )

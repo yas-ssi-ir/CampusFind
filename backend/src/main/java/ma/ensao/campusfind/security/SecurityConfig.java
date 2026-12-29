@@ -14,6 +14,7 @@ import org.springframework.security.core.userdetails.*;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.context.SecurityContextHolderFilter;
 
 @Configuration
 public class SecurityConfig {
@@ -47,6 +48,7 @@ public class SecurityConfig {
   @Bean
   SecurityFilterChain filter(HttpSecurity http) throws Exception {
     return http
+      .addFilterBefore(new Inactivite(), SecurityContextHolderFilter.class)
       .authorizeHttpRequests(r ->
         r
           .requestMatchers(GET, "/api/auth/csrf", "/api/categories", "/api/campus")
@@ -60,7 +62,10 @@ public class SecurityConfig {
       .formLogin(f ->
         f
           .loginProcessingUrl("/api/auth/login")
-          .successHandler((req, res, auth) -> res.setStatus(204))
+          .successHandler((req, res, auth) -> {
+            Inactivite.demarrer(req.getSession());
+            res.setStatus(204);
+          })
           .failureHandler((req, res, ex) ->
             error(res, 401, "IDENTIFIANTS", "E-mail ou mot de passe incorrect.")
           )

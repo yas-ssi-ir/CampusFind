@@ -1,4 +1,4 @@
-import { cloneElement } from 'react'
+import { cloneElement, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LoaderCircle, Inbox, ArrowLeft, AlertCircle, CheckCircle2 } from 'lucide-react'
 export const statuts = {
@@ -42,8 +42,12 @@ export function Notice({ error, ok, retry }) {
   )
 }
 export function Data({ source, children }) {
-  if (source.error) return <Notice error={source.error} retry={source.reload} />
-  return source.data == null ? <Attente /> : children(source.data)
+  return (
+    <>
+      {source.error && <Notice error={source.error} retry={source.reload} />}
+      {source.data != null ? children(source.data) : !source.error && <Attente />}
+    </>
+  )
 }
 export function Entete({ rubrique, titre, texte, children }) {
   return (
@@ -57,17 +61,24 @@ export function Entete({ rubrique, titre, texte, children }) {
     </div>
   )
 }
-export const Retour = ({ to = '/annonces', children = 'Retour aux annonces' }) => (
-  <Link className="retour" to={to}>
+export const Retour = ({ to = '/annonces', state, children = 'Retour aux annonces' }) => (
+  <Link className="retour" to={to} state={state}>
     <ArrowLeft size={17} />
     {children}
   </Link>
 )
-export function Champ({ label, name, error, children, help, wide = false }) {
-  let e = error?.fields?.[name]
+export function Champ({ label, name, error, children, help, wide = false, icone: Icone }) {
+  const [alerte, setAlerte] = useState('')
+  function signaler(event) {
+    const { validity } = event.target
+    setAlerte(validity.valueMissing ? 'Ce champ est obligatoire.'
+      : validity.rangeOverflow ? 'Choisissez une date passée ou celle d’aujourd’hui.'
+      : 'Vérifiez cette valeur.')
+  }
+  const e = alerte || error?.fields?.[name]
   return (
-    <div className={'champ ' + (wide ? 'wide' : '')}>
-      <label htmlFor={name}>{label}</label>
+    <div className={'champ ' + (wide ? 'wide' : '')} onInvalid={signaler} onInput={() => setAlerte('')}>
+      <label htmlFor={name}>{Icone && <Icone aria-hidden="true" />}{label}</label>
       {cloneElement(children, {
         name,
         id: name,

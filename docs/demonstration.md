@@ -35,7 +35,7 @@ Répartition finale par catégorie – Électronique 3, Accessoires 2, Document
 
 ## Questions possibles
 
-**Comment savoir que C n’a pas accès à la preuve ?** Dans A, copier l’adresse du lien « Télécharger la preuve » sans l’ouvrir publiquement. L’ouvrir dans la session C. L’API renvoie 403. Le même contrôle est automatisé dans le scénario navigateur.
+**Comment savoir que C n’a pas accès à la preuve ?** A et B peuvent utiliser « Télécharger la preuve » sur la demande de B. C ne voit pas cette demande. Montrer le résultat du test de répétition « preuve A et B OK, C 403 ». Le scénario vérifie aussi le refus directement par l’API avec la session de C. Utiliser uniquement le PDF fictif.
 
 **Que se passe-t-il si deux demandes sont acceptées en même temps ?** Montrer `DecisionTest`. Deux requêtes distinctes sont lancées ensemble. Une seule réussit. La seconde reçoit 409. Une contrainte unique MySQL complète le verrou de l’annonce.
 

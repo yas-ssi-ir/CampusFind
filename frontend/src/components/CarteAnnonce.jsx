@@ -1,51 +1,36 @@
-import { Link, useLocation } from 'react-router-dom'
-import { useState } from 'react'
-import { MapPin, CalendarDays, ArrowUpRight, PackageOpen } from 'lucide-react'
-import { date } from '../services/outils'
+import { Link } from 'react-router-dom'
+import { MapPin, ArrowUpRight } from 'lucide-react'
+import { zone } from '../services/outils'
 import { Etat } from './Ui'
-export function Photo({ a }) {
-  const [broken, set] = useState(false)
-  return a.photo && !broken ? (
-    <img className="photo" alt={a.nom} src={a.photo} onError={() => set(true)} />
-  ) : (
-    <div className="sansphoto">
-      <PackageOpen size={50} strokeWidth={1.4} />
-      Photo indisponible
-    </div>
-  )
-}
-export default function CarteAnnonce({ a }) {
-  const { pathname, search } = useLocation()
+import { Miniature, Statut } from './FicheEspace'
+
+const jour = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', timeZone: zone })
+
+export default function CarteAnnonce({ a, origine, suggestion = false }) {
   return (
-    <article className="carte">
-      <div className="visuel">
-        <Photo a={a} />
-        <Etat code={a.type} />
-      </div>
-      <div className="corps">
-        <div className="ligne">
-          <span className="cat">{a.categorie}</span>
-          <Etat code={a.statut} />
-        </div>
+    <Link
+      to={'/annonces/' + a.id}
+      state={{ origine }}
+      className={suggestion ? 'suggestion' : 'carte'}
+      aria-label={'Voir les détails de ' + a.nom}
+    >
+      <Miniature annonce={a} />
+      <div className="resume-objet">
+        {!suggestion && <Etat code={a.type} />}
         <h3>{a.nom}</h3>
-        <div className="meta">
-          <span>
-            <MapPin />
-            {a.lieu}
-          </span>
-          <span>
-            <CalendarDays />
-            {date(a.dateEvenement)}
-          </span>
+        <div className="lieu">
+          {!suggestion && <MapPin aria-hidden="true" />}
+          <span>{a.lieu}</span>
+          <time dateTime={a.dateEvenement}>· {jour.format(new Date(a.dateEvenement))}</time>
         </div>
-        <Link
-          to={'/annonces/' + a.id}
-          state={{ origine: pathname + search }}
-          aria-label={'Voir les détails de ' + a.nom}
-        >
-          Voir les détails <ArrowUpRight size={18} />
-        </Link>
+        {!suggestion && (
+          <div className="suivi-carte">
+            <Statut code={a.statut} />
+            <ArrowUpRight aria-hidden="true" />
+          </div>
+        )}
       </div>
-    </article>
+      {suggestion && <><Etat code={a.type} /><ArrowUpRight aria-hidden="true" /></>}
+    </Link>
   )
 }
